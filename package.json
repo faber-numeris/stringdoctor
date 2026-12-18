@@ -1,0 +1,43 @@
+{
+  "name": "stringdoctor",
+  "displayName": "StringDoctor",
+  "description": "String manipulation toolbox: case switching, escaping, sorting, encoding and more. Port of JetBrains String Manipulation, plus extras.",
+  "version": "0.1.0",
+  "publisher": "faber-numeris",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/faber-numeris/stringdoctor"
+  },
+  "engines": {
+    "vscode": "^1.90.0",
+    "node": ">=20"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "browser": "./dist/extension.web.js",
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "lint": "eslint src test",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "deps": "depcruise src --config .dependency-cruiser.cjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "20",
+    "@types/vscode": "1.90.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "dependency-cruiser": "^18.9.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "fast-check": "^5.0.1",
+    "knip": "^6.56.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}
