@@ -1,6 +1,9 @@
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_CASE_CYCLE } from '../../src/core/case/formats';
+import { CASE_FORMATS, DEFAULT_CASE_CYCLE } from '../../src/core/case/formats';
 import { convertCase, nextInCycle, toggleCase } from '../../src/core/case/switchCase';
+import { tokenize } from '../../src/core/text/tokenizer';
+import { checkProperty } from '../helpers';
 
 const normalize = { acronyms: 'normalize' } as const;
 const preserve = { acronyms: 'preserve' } as const;
@@ -69,5 +72,22 @@ describe('toggleCase', () => {
 
   it('goes to the first format when neither matches', () => {
     expect(toggleCase('Foo-Bar', pair, normalize)).toEqual({ ok: true, value: 'foo_bar' });
+  });
+});
+
+describe('case properties', () => {
+  const wordArb = fc.stringMatching(/^[a-z]{2,6}$/);
+  const wordsArb = fc.array(wordArb, { minLength: 1, maxLength: 5 });
+
+  it('round trips normalized lowercase word lists through every format', () => {
+    checkProperty(fc.property(wordsArb, fc.constantFrom(...CASE_FORMATS), (words, format) => {
+      const joined = words.join('_');
+      const converted = convertCase(joined, format.id, normalize);
+      expect(converted.ok).toBe(true);
+      if (!converted.ok) return;
+      const back = convertCase(converted.value, 'snake_case', normalize);
+      expect(back).toEqual({ ok: true, value: joined });
+      expect(tokenize(converted.value).words.map((word) => word.toLowerCase())).toEqual(words);
+    }));
   });
 });

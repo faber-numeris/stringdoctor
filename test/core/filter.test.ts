@@ -1,8 +1,10 @@
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
 import { FILTER_COMMANDS } from '../../src/core/filter/commands';
 import { FILTER_YAML_COMMANDS } from '../../src/core/filter/yamlCommands';
 import { validatePattern } from '../../src/core/filter/pattern';
-import { createRunner, makeContext } from '../helpers';
+import { checkProperty, createRunner, makeContext } from '../helpers';
 
 const run = (id: string, input: string[], args: Record<string, string> = {}) =>
   createRunner([...FILTER_COMMANDS, ...FILTER_YAML_COMMANDS], makeContext({}, args))(id, input);
@@ -98,5 +100,24 @@ describe('delimiters and JSON', () => {
     expect(run('filter.jsonYaml', ['a: [1, 2'])[0]).toMatch(/^ERR:.*line 1/);
     expect(run('filter.jsonYaml', ['{"a" 1}'])[0]).toMatch(/^ERR:.*line 1, column 6/);
     expect(run('filter.jsonYaml', ['a: b: c'])[0]).toMatch(/^ERR:/);
+  });
+
+  it('round trips JSON -> YAML -> JSON with semantic equality', () => {
+    const safeKey = fc.stringMatching(/^[a-zA-Z_][a-zA-Z0-9_]{0,8}$/);
+    const scalar = fc.oneof(
+      fc.constant(null),
+      fc.boolean(),
+      fc.integer({ min: -100000, max: 100000 }),
+      fc.stringMatching(/^[a-zA-Z0-9 _.,-]{0,16}$/),
+    );
+    const jsonObject = fc.dictionary(safeKey, fc.oneof(scalar, fc.array(scalar, { maxLength: 4 })), { minKeys: 1, maxKeys: 5 });
+    checkProperty(fc.property(jsonObject, (value) => {
+      const jsonText = JSON.stringify(value);
+      const toYaml = run('filter.jsonYaml', [jsonText])[0] ?? '';
+      expect(toYaml).not.toMatch(/^ERR:/);
+      const backToJson = run('filter.jsonYaml', [toYaml])[0] ?? '';
+      expect(backToJson).not.toMatch(/^ERR:/);
+      expect(parse(backToJson)).toEqual(value);
+    }));
   });
 });
