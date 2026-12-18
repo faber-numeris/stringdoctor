@@ -16,12 +16,12 @@
 - [x] Integration tests (`@vscode/test-electron`, `@vscode/test-web`), CI/CD workflows, icon, VSIX packaging, docs
 
 ## Phase 2 (v1.1.0) — Power Features
-- [ ] Recipes engine & built-in recipes (`core/recipes`)
-- [ ] Rename-aware case switching
-- [ ] Case-preserving replace
-- [ ] Hover & code-action value decoders (`core/detectors`)
-- [ ] Preview mode (`vscode.diff`)
-- [ ] Multi-cursor helpers (`cursor.*`)
+- [x] Recipes engine & built-in recipes (`core/recipes`)
+- [x] Rename-aware case switching
+- [x] Case-preserving replace
+- [x] Hover & code-action value decoders (`core/detectors`)
+- [x] Preview mode (`vscode.diff`)
+- [x] Multi-cursor helpers (`cursor.*`)
 
 ## Phase 3 (v1.2.0) — Extras
 - [ ] Converters (`convert.*`, Go struct, TS, Zod, TOML, CSV, query string, cURL, .env/K8s)

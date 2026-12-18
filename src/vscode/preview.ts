@@ -14,7 +14,7 @@ interface PendingPreview {
   readonly content: string;
 }
 
-export interface PreviewRequest {
+interface PreviewRequest {
   readonly editor: vscode.TextEditor;
   readonly title: string;
   readonly plan: EditPlan;

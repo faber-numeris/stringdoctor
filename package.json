@@ -2,7 +2,7 @@
   "name": "stringdoctor",
   "displayName": "StringDoctor",
   "description": "String manipulation toolbox: case switching, escaping, sorting, encoding and more. Port of JetBrains String Manipulation, plus extras.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "faber-numeris",
   "license": "Apache-2.0",
   "repository": {

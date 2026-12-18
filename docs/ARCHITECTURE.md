@@ -7,20 +7,23 @@ flowchart LR
   Desktop["src/extension.ts (Node)"] --> Activate["src/vscode/activate.ts"]
   Web["src/extension.web.ts (Browser)"] --> Activate
   Activate --> Registry["src/vscode/commandRegistry.ts"]
+  Activate --> Hover["src/vscode/hover.ts & codeActions.ts"]
+  Activate --> Preview["src/vscode/preview.ts"]
   Registry --> Index["src/generated/commandIndex.ts"]
   Registry --> Runner["src/vscode/runCoreCommand.ts"]
-  Registry --> Menu["src/vscode/quickPick.ts"]
-  Runner --> Selection["src/vscode/selectionModel.ts"]
-  Runner --> Edits["src/vscode/applyEdits.ts"]
+  Registry --> Phase2["src/vscode/phase2Dispatch.ts"]
+  Phase2 -. lazy import .-> P2Adapters["recipesAdapter / renameAndReplace / cursorActions"]
   Runner -. lazy import .-> CoreReg["src/core/registry.ts"]
+  Hover -. lazy import .-> Detectors["src/core/detectors/*"]
   CoreReg -. lazy chunk .-> Modules["src/core/{case,escape,encode,numbers,sort,align,filter,misc}"]
+  P2Adapters --> Recipes["src/core/recipes/* & src/core/cursor/*"]
   Modules --> Text["src/core/text/* & src/core/result.ts"]
 ```
 
 ## Key Invariants
 
 - **Pure core**: `src/core/**` has zero `vscode` and zero `node:*` imports. Core functions return `Result<T, E>` instead of throwing on user input.
-- **Lazy loading**: At activation, VS Code loads only `commandIndex.ts` metadata (`~12.6 KB` entry bundle). Each command group, prompt UI, Quick Pick menu, `yaml`, `nodeHash`, and `@noble/hashes` loads on first use.
+- **Lazy loading**: At activation, VS Code loads only `commandIndex.ts` metadata (`~15.7 KB` entry bundle). Each command group, prompt UI, Quick Pick menu, recipes, detectors, `yaml`, `nodeHash`, and `@noble/hashes` loads on first use.
 - **Single source of truth**: Commands and settings are declared once in `src/core/*/commands.ts`, `src/vscode/catalog.ts`, and `src/vscode/settingsSchema.ts`. Running `pnpm gen` updates `package.json`, `package.nls.json`, `src/generated/commandIndex.ts`, and `README.md`.
 - **Atomic edits**: Each command runs inside a single `editor.edit()` call (one undo step), converts `\n` to the document's EOL, shrinks replacements to minimal diffs, and maps selections forward.
 

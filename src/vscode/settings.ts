@@ -19,7 +19,7 @@ interface UiSettings {
   readonly previewBeforeApply: boolean;
 }
 
-export interface HoverSettings {
+interface HoverSettings {
   readonly enabled: boolean;
   readonly detectors: DetectorToggles;
 }

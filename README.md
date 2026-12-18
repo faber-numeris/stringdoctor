@@ -257,9 +257,36 @@ All other commands are unbound by default and fully bindable in VS Code Keyboard
 
 <!-- gen:settings:end -->
 
-## Recipes (Coming in v1.1.0)
+## Recipes
 
-In `v1.1.0`, `stringdoctor.recipes` will allow chaining any sequence of commands into custom reusable pipelines shared via `.vscode/settings.json`.
+Chain any StringDoctor commands into reusable non-interactive pipelines shared via `.vscode/settings.json`:
+
+```json
+"stringdoctor.recipes": [
+  {
+    "id": "team.clean-ids",
+    "title": "Clean ID list",
+    "steps": [
+      { "op": "filter.trim" },
+      { "op": "filter.removeEmptyLines" },
+      { "op": "filter.removeDuplicates" },
+      { "op": "sort.caseInsensitiveAsc" },
+      { "op": "filter.joinByDelimiter", "args": { "delimiter": "," } }
+    ]
+  }
+]
+```
+
+Built-in recipes shipped out of the box:
+- **Clean ID list** (`stringdoctor.recipes.run.builtin.clean-ids`)
+- **Sorted unique lines** (`stringdoctor.recipes.run.builtin.sorted-unique-lines`)
+- **SQL IN-list from lines** (`stringdoctor.recipes.run.builtin.sql-in-list`)
+- **JSON pretty to minified** (`stringdoctor.recipes.run.builtin.json-pretty-to-minified`)
+- **Slugify** (`stringdoctor.recipes.run.builtin.slugify`)
+
+## Hover & Code-Action Decoders
+
+Hovering (or opening Quick Fix `Ctrl+.` / `Cmd+.`) on an epoch timestamp, Base64 string, URL-encoded value, hex byte sequence, CSS/hex color, JWT token, or UUID v1/v7 shows an offline decoded preview and a one-click **Replace with decoded value** action. Toggle individually via `stringdoctor.hover.detectors`.
 
 ## Migrating from the JetBrains plugin
 

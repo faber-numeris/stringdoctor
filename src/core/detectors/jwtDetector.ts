@@ -64,6 +64,6 @@ function decodeJwt(candidate: string, nowMs: number): Result<DecodedValue> {
 
 export const jwtDetector: Detector = {
   id: 'jwt',
-  match: (text) => regexMatches(text, JWT_PATTERN),
+  match: (text) => (!text.includes('.') ? [] : regexMatches(text, JWT_PATTERN)),
   decode: decodeJwt,
 };

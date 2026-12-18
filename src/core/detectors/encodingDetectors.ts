@@ -31,8 +31,25 @@ function hasBase64Signal(token: string, decoded: string): boolean {
   return /[\s\p{P}\d]/u.test(decoded);
 }
 
+const TAB_CODE = 9;
+const LF_CODE = 10;
+const CR_CODE = 13;
+
+function isPlausibleBase64Prefix(token: string): boolean {
+  try {
+    const sample = atob(token.slice(0, MIN_BASE64_LENGTH).replaceAll('-', '+').replaceAll('_', '/'));
+    return Array.from(sample).every((ch) => {
+      const code = ch.charCodeAt(0);
+      return code >= PRINTABLE_ASCII_START || code === TAB_CODE || code === LF_CODE || code === CR_CODE;
+    });
+  } catch {
+    return false;
+  }
+}
+
 function decodeBase64Token(candidate: string): Result<DecodedValue> {
   if (candidate.length < MIN_BASE64_LENGTH || candidate.length % BASE64_MOD === 1) return err('Not valid Base64');
+  if (!isPlausibleBase64Prefix(candidate)) return err('Decoded Base64 prefix is not printable');
   const decoded = decodeBase64(candidate);
   if (!decoded.ok) return decoded;
   if (decoded.value.length < MIN_DECODED_BYTES || !isPrintableText(decoded.value) || !hasBase64Signal(candidate, decoded.value)) {
@@ -73,18 +90,18 @@ function decodeHexToken(candidate: string): Result<DecodedValue> {
 
 export const base64Detector: Detector = {
   id: 'base64',
-  match: (text) => regexMatches(text, BASE64_PATTERN),
+  match: (text) => (text.length < MIN_BASE64_LENGTH ? [] : regexMatches(text, BASE64_PATTERN)),
   decode: (candidate) => decodeBase64Token(candidate),
 };
 
 export const urlDetector: Detector = {
   id: 'url',
-  match: (text) => regexMatches(text, URL_PATTERN),
+  match: (text) => (!text.includes('%') ? [] : regexMatches(text, URL_PATTERN)),
   decode: (candidate) => decodeUrlToken(candidate),
 };
 
 export const hexDetector: Detector = {
   id: 'hex',
-  match: (text) => regexMatches(text, HEX_PATTERN),
+  match: (text) => (!/[0-9a-fA-F]{4}/u.test(text) ? [] : regexMatches(text, HEX_PATTERN)),
   decode: (candidate) => decodeHexToken(candidate),
 };

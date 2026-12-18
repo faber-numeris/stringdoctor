@@ -30,7 +30,7 @@ export interface ExecuteRecipeRequest {
   readonly previewController: PreviewController;
 }
 
-export function allRecipes(settings: ExtensionSettings): readonly Recipe[] {
+function allRecipes(settings: ExtensionSettings): readonly Recipe[] {
   return [...BUILTIN_RECIPES, ...settings.recipes];
 }
 

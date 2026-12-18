@@ -2,7 +2,7 @@
 // Example: Detector.match(text) -> candidates; Detector.decode(candidate, nowMs) -> Result<DecodedValue>.
 import type { Result } from '../result';
 
-export type DetectorId = 'timestamp' | 'base64' | 'url' | 'hex' | 'color' | 'jwt' | 'uuid';
+type DetectorId = 'timestamp' | 'base64' | 'url' | 'hex' | 'color' | 'jwt' | 'uuid';
 
 export type DetectorToggles = Readonly<Record<DetectorId, boolean>>;
 
@@ -38,10 +38,9 @@ export interface Detector {
 }
 
 export function regexMatches(text: string, pattern: RegExp): Candidate[] {
-  const flags = pattern.flags.includes('g') ? pattern.flags : `${pattern.flags}g`;
-  const matcher = new RegExp(pattern.source, flags);
+  pattern.lastIndex = 0;
   const candidates: Candidate[] = [];
-  for (const hit of text.matchAll(matcher)) {
+  for (const hit of text.matchAll(pattern)) {
     const value = hit[0];
     if (value.length === 0) continue;
     candidates.push({ value, start: hit.index, end: hit.index + value.length });

@@ -52,6 +52,6 @@ function decodeUuid(candidate: string, nowMs: number): Result<DecodedValue> {
 
 export const uuidDetector: Detector = {
   id: 'uuid',
-  match: (text) => regexMatches(text, UUID_PATTERN),
+  match: (text) => (!text.includes('-') ? [] : regexMatches(text, UUID_PATTERN)),
   decode: decodeUuid,
 };

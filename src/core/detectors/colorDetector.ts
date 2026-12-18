@@ -160,6 +160,6 @@ function decodeColor(candidate: string): Result<DecodedValue> {
 
 export const colorDetector: Detector = {
   id: 'color',
-  match: (text) => regexMatches(text, COLOR_PATTERN),
+  match: (text) => (!text.includes('#') && !text.includes('(') ? [] : regexMatches(text, COLOR_PATTERN)),
   decode: (candidate) => decodeColor(candidate),
 };

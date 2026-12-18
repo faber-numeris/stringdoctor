@@ -3,6 +3,17 @@
 All notable changes to StringDoctor will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/) and [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [1.1.0] - 2026-12-18
+
+### Added
+- **Recipes (`recipes.*`)**: Pure pipeline engine (`stringdoctor.recipes`), JSON schema validation with diagnostics, 5 built-in recipes (`Clean ID list`, `Sorted unique lines`, `SQL IN-list from lines`, `JSON pretty to minified`, `Slugify`), *Run recipe...*, *Save last N actions as recipe*, and *Export/Import recipes as JSON*.
+- **Rename-aware case switching (`case.switchAndRename`)**: Delegates to the language server's rename provider and falls back gracefully to a plain text edit.
+- **Case-preserving replace (`case.replacePreservingCase`)**: Rewrites identifier occurrences in their matched casing across selection, current file, or workspace (with Refactor Preview confirmation).
+- **Hover & code-action decoders**: Offline decoders for epoch timestamps (2000-2100), Base64, URL-encoded text, hex bytes, colors (`#hex`/`rgb`/`hsl`), JWTs (with offline security reminder), and UUIDs (including v1/v7 timestamps), controlled by `hover.enabled` and `hover.detectors`.
+- **Preview mode**: `vscode.diff` + CodeLens Apply/Cancel for risky transforms (`ui.previewBeforeApply`, `filter.grepPreview`, `recipes.runPreview`, `case.replacePreservingCasePreview`).
+- **Multi-cursor helpers (`cursor.*`)**: Paste clipboard lines across cursors, split selection into one cursor per line, one cursor per regex match, select regex matches in selection, and insert formatted line numbers (`{n:03}`).
+- **Misc (`misc.wrap`)**: Wrap selections with custom prefix/suffix.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added
