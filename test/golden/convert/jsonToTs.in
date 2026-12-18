@@ -1,0 +1,9 @@
+{
+  "id": 1,
+  "x-id": "abc",
+  "meta": { "tag": "v1" },
+  "rows": [
+    { "ok": true, "err": null },
+    { "ok": false, "err": "fail", "note": "extra" }
+  ]
+}

@@ -1,0 +1,23 @@
+import "time"
+
+type Root struct {
+	UserID int64 `json:"user_id,omitempty"`
+	APIURL string `json:"api_url,omitempty"`
+	CreatedAt time.Time `json:"created_at,omitempty"`
+	Active bool `json:"active,omitempty"`
+	Score float64 `json:"score,omitempty"`
+	Profile Profile `json:"profile,omitempty"`
+	Items []ItemsItem `json:"items,omitempty"`
+	Mixed []any `json:"mixed,omitempty"`
+}
+
+type ItemsItem struct {
+	SkuID string `json:"sku_id,omitempty"`
+	Qty float64 `json:"qty,omitempty"`
+	Note *string `json:"note,omitempty"`
+}
+
+type Profile struct {
+	DisplayName string `json:"display_name,omitempty"`
+	Bio any `json:"bio,omitempty"`
+}

@@ -1,0 +1,3 @@
+service = "stringdoctor"
+port = 8080
+tags = [ "a", "b" ]

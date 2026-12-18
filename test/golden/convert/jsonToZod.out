@@ -1,0 +1,8 @@
+import { z } from 'zod';
+
+export const RootSchema = z.object({
+  id: z.number().int(),
+  created_at: z.string().datetime(),
+  tags: z.array(z.string()),
+  ratio: z.number(),
+});

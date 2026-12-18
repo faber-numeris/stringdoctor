@@ -1,0 +1,7 @@
+fetch("https://api.example.com/items", {
+  "method": "POST",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": "{\"name\":\"widget\"}"
+});

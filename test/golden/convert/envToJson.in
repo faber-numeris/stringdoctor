@@ -1,0 +1,4 @@
+# App settings
+PORT=8080
+export APP_NAME="My App"
+DB_HOST=localhost # inline comment

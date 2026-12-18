@@ -1,0 +1,5 @@
+{
+  "PORT": "8080",
+  "APP_NAME": "My App",
+  "DB_HOST": "localhost"
+}

@@ -1,0 +1,16 @@
+export interface Root {
+  id: number;
+  "x-id": string;
+  meta: Meta;
+  rows: RowsItem[];
+}
+
+export interface RowsItem {
+  ok: boolean;
+  err: string | null;
+  note?: string;
+}
+
+export interface Meta {
+  tag: string;
+}

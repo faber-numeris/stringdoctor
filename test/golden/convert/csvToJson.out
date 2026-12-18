@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Ada, Lovelace",
+    "note": "She said \"hi\"",
+    "zip": "01234"
+  },
+  {
+    "name": "Bob",
+    "note": "plain",
+    "zip": "90210"
+  }
+]
