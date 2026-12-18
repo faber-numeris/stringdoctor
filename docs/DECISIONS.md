@@ -14,3 +14,24 @@ Context: Spring env example `my.some-property[0]` -> `MY_SOME_PROPERTY_0`. Decis
 
 ## 005 Spring Boot env format renders like SCREAMING_SNAKE
 Decision: separate id/title, identical rendering (the tokenizer already handles `.`, `-`, `[]`).
+
+## 006 Justified lint suppression: Unicode range table
+Context: `no-magic-numbers` flags every bound in the East-Asian-width range table. Decision: one scoped `eslint-disable`/`enable` pair in `core/text/width.ts`, with reason. Consequence: this is the only suppression in the repo; list new ones here.
+
+## 007 Command contract: per-item outcomes
+Context: "N of M selections skipped" needs per-target failures; recipes need uniform steps. Decision: `CommandRun = (texts, context) => Outcome[]` (same length as input), scopes `selection|line|document|multi|subselection`. Consequence: one signature serves menu commands, recipe steps and tests.
+
+## 008 Subselection scope
+Context: sort/dedupe/align by *part* of a line need the lines plus key columns. Decision: scope `subselection` passes full lines and `context.keys`; an empty output for a non-empty line means "delete the line". Consequence: pure functions stay free of editor concepts.
+
+## 009 Lossless JSON AST instead of JSON.parse
+Context: JSON sort/minify must not corrupt numbers beyond 2^53 or rewrite escapes. Decision: small hand-written parser/printer (`core/json`) keeping raw number/string text. Consequence: ~150 lines of code, exact round trips, precise line/column errors.
+
+## 010 Dependencies
+- `yaml`: JSON<->YAML (spec-mandated). `@noble/hashes`: hashes on web (spec-mandated). Both load lazily.
+
+## 011 Table output format
+Cells are padded then joined by `separator + " "` (or a single space for space/tab separators); rows shorter than the widest keep only their own cells.
+
+## 012 "Keep only duplicate lines" keeps every occurrence
+Lines appearing at least twice are all kept, in original order.
