@@ -74,3 +74,20 @@ export function tokenize(text: string): TokenizedText {
     trailing: withoutBrackets(chars.slice(bodyEnd)),
   };
 }
+
+export interface WordSpan {
+  readonly start: number;
+  readonly end: number;
+}
+
+/** UTF-16 offsets of every word in `text` (words are contiguous substrings in order). */
+export function wordSpans(text: string): readonly WordSpan[] {
+  const spans: WordSpan[] = [];
+  let cursor = 0;
+  for (const word of tokenize(text).words) {
+    const start = text.indexOf(word, cursor);
+    spans.push({ start, end: start + word.length });
+    cursor = start + word.length;
+  }
+  return spans;
+}

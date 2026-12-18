@@ -5,11 +5,11 @@ import { err, ok, type Result } from './result';
 import type { Services } from './services/services';
 import type { Settings } from './settings';
 
-/** selection: per target, word fallback. line: per target, whole lines.
+/** selection: per target, word fallback. quoted: like selection, but an empty caret picks the quoted string around it. line: per target, whole lines.
  *  document: line-oriented, whole document when nothing is selected. multi: gathers all selections.
  *  subselection: input is the full line of each selection and `context.keys` marks the selected part;
  *  an empty output for a non-empty line means "delete that line". */
-export type CommandScope = 'selection' | 'line' | 'document' | 'multi' | 'subselection';
+export type CommandScope = 'selection' | 'quoted' | 'line' | 'document' | 'multi' | 'subselection';
 
 export type CommandGroup = 'case' | 'escape' | 'encode' | 'numbers' | 'sort' | 'align' | 'filter' | 'misc';
 
