@@ -10,7 +10,7 @@ export interface CustomCaseAction {
   readonly cycle: readonly string[];
 }
 
-export interface UiSettings {
+interface UiSettings {
   readonly contextMenu: boolean;
   readonly statusBar: boolean;
   readonly grepHistorySize: number;

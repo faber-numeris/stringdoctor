@@ -1,0 +1,10 @@
+pre-commit:
+  commands:
+    lint:
+      run: npx --yes pnpm@9 lint
+    typecheck:
+      run: npx --yes pnpm@9 typecheck
+commit-msg:
+  commands:
+    commitlint:
+      run: npx --yes commitlint --edit {1}

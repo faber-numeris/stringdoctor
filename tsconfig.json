@@ -4,7 +4,7 @@
     "lib": ["ES2023"], "strict": true, "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true, "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true, "verbatimModuleSyntax": true,
-    "skipLibCheck": true, "noEmit": true, "types": ["node"]
+    "skipLibCheck": true, "noEmit": true, "types": ["node", "mocha"]
   },
   "include": ["src", "test", "scripts"]
 }

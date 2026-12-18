@@ -1,12 +1,24 @@
 # StringDoctor
 
-A string-manipulation toolbox for VS Code: case switching, escaping, encoding, sorting, aligning, filtering and more.
-It ports every feature of the JetBrains plugin [String Manipulation](https://plugins.jetbrains.com/plugin/2162-stringmanipulation)
-and goes beyond it. Works on desktop and on vscode.dev / github.dev.
+A fast, zero-telemetry string manipulation toolbox for VS Code (Desktop and Web).
+Ports every feature of the JetBrains plugin [String Manipulation](https://plugins.jetbrains.com/plugin/2162-stringmanipulation) and extends it for modern developer workflows.
 
-**Privacy:** StringDoctor collects no data and makes no network calls. Text never leaves your machine.
+**Privacy:** StringDoctor collects no telemetry and makes no network requests. Your text never leaves your machine.
 
-Press `Alt+M` to open the menu, `Alt+Shift+M` to repeat the last action.
+## Demos
+
+- Switch Case & Multi-Cursor Cycle: `<!-- GIF placeholder: docs/media/switch-case.gif -->`
+- Align to Table & Caret Column: `<!-- GIF placeholder: docs/media/align-table.gif -->`
+- Hierarchical & JSON Key Sort: `<!-- GIF placeholder: docs/media/sort-json.gif -->`
+
+## Keybindings
+
+| Shortcut | Command | When |
+| --- | --- | --- |
+| `Alt+M` | `StringDoctor: Open Menu` (`stringdoctor.menu.open`) | `editorTextFocus && !editorReadonly` |
+| `Alt+Shift+M` | `StringDoctor: Repeat last action` (`stringdoctor.menu.repeatLast`) | `editorTextFocus && !editorReadonly` |
+
+All other commands are unbound by default and fully bindable in VS Code Keyboard Shortcuts.
 
 ## Commands
 
@@ -215,6 +227,10 @@ Press `Alt+M` to open the menu, `Alt+Shift+M` to repeat the last action.
 | `stringdoctor.ui.statusBar` | `false` | Show the last action in the status bar; click to repeat it. |
 
 <!-- gen:settings:end -->
+
+## Recipes (Coming in v1.1.0)
+
+In `v1.1.0`, `stringdoctor.recipes` will allow chaining any sequence of commands into custom reusable pipelines shared via `.vscode/settings.json`.
 
 ## Migrating from the JetBrains plugin
 

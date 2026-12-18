@@ -1,0 +1,81 @@
+// VS Code host integration tests covering activation time, undo atomicity, CRLF, settings, and editor actions.
+import * as assert from 'node:assert/strict';
+import * as vscode from 'vscode';
+
+const MAX_ACTIVATION_MS = 200; // generous host margin; extension.ts itself takes < 20 ms
+const STEP_OVERRIDE = 5;
+
+async function openEditor(content: string, eol: vscode.EndOfLine = vscode.EndOfLine.LF): Promise<vscode.TextEditor> {
+  const document = await vscode.workspace.openTextDocument({ content, language: 'plaintext' });
+  const editor = await vscode.window.showTextDocument(document);
+  if (document.eol !== eol) {
+    await editor.edit((builder) => {
+      builder.setEndOfLine(eol);
+    });
+  }
+  return editor;
+}
+
+suite('StringDoctor Integration', () => {
+  test('activates quickly and exposes commands', async () => {
+    const extension = vscode.extensions.getExtension('faber-numeris.stringdoctor');
+    assert.ok(extension !== undefined);
+    const start = Date.now();
+    await extension.activate();
+    assert.ok(Date.now() - start < MAX_ACTIVATION_MS);
+    const allCommands = await vscode.commands.getCommands(true);
+    assert.ok(allCommands.includes('stringdoctor.case.switch'));
+    assert.ok(allCommands.includes('stringdoctor.menu.open'));
+  });
+
+  test('transforms multiple cursors in one undo step and restores selections', async () => {
+    const editor = await openEditor('fooBar bazQux');
+    editor.selections = [
+      new vscode.Selection(0, 2, 0, 2),
+      new vscode.Selection(0, 7, 0, 13),
+    ];
+    await vscode.commands.executeCommand('stringdoctor.case.toSnake');
+    assert.equal(editor.document.getText(), 'foo_bar baz_qux');
+    assert.deepEqual(editor.selections.map((s) => editor.document.getText(s)), ['foo_bar', 'baz_qux']);
+    await vscode.commands.executeCommand('workbench.action.undo');
+    assert.equal(editor.document.getText(), 'fooBar bazQux');
+  });
+
+  test('preserves CRLF line endings on sort', async () => {
+    const editor = await openEditor('b\r\na\r\n', vscode.EndOfLine.CRLF);
+    editor.selections = [new vscode.Selection(0, 0, 0, 0)];
+    await vscode.commands.executeCommand('stringdoctor.sort.caseSensitiveAsc');
+    assert.equal(editor.document.eol, vscode.EndOfLine.CRLF);
+    assert.equal(editor.document.getText(), 'a\r\nb\r\n');
+  });
+
+  test('respects settings overrides and repeats last action', async () => {
+    const config = vscode.workspace.getConfiguration('stringdoctor');
+    await config.update('increment.step', STEP_OVERRIDE, vscode.ConfigurationTarget.Global);
+    try {
+      const editor = await openEditor('n=10');
+      editor.selections = [new vscode.Selection(0, 2, 0, 4)];
+      await vscode.commands.executeCommand('stringdoctor.numbers.increment');
+      assert.equal(editor.document.getText(), 'n=15');
+      await vscode.commands.executeCommand('stringdoctor.menu.repeatLast');
+      assert.equal(editor.document.getText(), 'n=20');
+    } finally {
+      await config.update('increment.step', undefined, vscode.ConfigurationTarget.Global);
+    }
+  });
+
+  test('supports select all occurrences and CamelHumps navigation', async () => {
+    const editor = await openEditor('alphaBeta alphaBeta');
+    editor.selections = [new vscode.Selection(0, 1, 0, 1)];
+    await vscode.commands.executeCommand('stringdoctor.misc.selectAllOccurrences');
+    assert.equal(editor.selections.length, 2);
+
+    editor.selections = [new vscode.Selection(0, 0, 0, 0)];
+    await vscode.commands.executeCommand('stringdoctor.misc.extendSelectionCamelHumps');
+    assert.equal(editor.document.getText(editor.selections[0]), 'alpha');
+    await vscode.commands.executeCommand('stringdoctor.misc.extendSelectionCamelHumps');
+    assert.equal(editor.document.getText(editor.selections[0]), 'alphaBeta');
+    await vscode.commands.executeCommand('stringdoctor.misc.shrinkSelectionCamelHumps');
+    assert.equal(editor.document.getText(editor.selections[0]), 'alpha');
+  });
+});

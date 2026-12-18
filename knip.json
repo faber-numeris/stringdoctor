@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "src/extension.ts",
+    "src/extension.web.ts",
+    "scripts/*.ts",
+    "test/integration/runTest.ts",
+    "test/integration/suite/index.ts"
+  ],
+  "project": ["src/**/*.ts", "scripts/**/*.ts", "test/**/*.ts"],
+  "ignoreBinaries": ["playwright"]
+}

@@ -13,7 +13,7 @@ export function documentLineSource(document: vscode.TextDocument): LineSource {
   };
 }
 
-export function toCorePosition(point: vscode.Position): Position {
+function toCorePosition(point: vscode.Position): Position {
   return position(point.line, point.character);
 }
 
@@ -21,7 +21,7 @@ export function toCoreRange(range: vscode.Range): Range {
   return { start: toCorePosition(range.start), end: toCorePosition(range.end) };
 }
 
-export function toVsCodePosition(point: Position): vscode.Position {
+function toVsCodePosition(point: Position): vscode.Position {
   return new vscode.Position(point.line, point.character);
 }
 
