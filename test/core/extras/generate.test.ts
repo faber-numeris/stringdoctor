@@ -2,8 +2,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { generateLorem } from '../../../src/core/extras/generate/fakeData';
 import { GENERATE_COMMANDS } from '../../../src/core/extras/generate/commands';
-import { generateUlid, generateUuidV7 } from '../../../src/core/extras/generate/ids';
+import { generateNanoid, generateRandomString, generateUlid, generateUuidV7 } from '../../../src/core/extras/generate/ids';
 import { createSeededRandom } from '../../../src/core/services/seededRandom';
 import { createRunner, makeContext } from '../../helpers';
 
@@ -68,9 +69,19 @@ describe('generator invariants & error handling', () => {
     expect(ulidLater > ulidEarlier).toBe(true);
   });
 
-  it('rejects invalid length, charset, mode, and count inputs without throwing', () => {
+  it('uses command default arguments and rejects invalid length/charset/mode/count without throwing', () => {
+    expect(seededRun('generate.randomString', 1)[0]).toHaveLength(16);
+    expect(generateRandomString(createSeededRandom(7)).ok).toBe(true);
+    expect(generateNanoid(createSeededRandom(7)).ok).toBe(true);
+    expect(generateLorem(createSeededRandom(7)).ok).toBe(true);
+    expect(generateLorem(createSeededRandom(7), 'words', 0).ok).toBe(false);
+    expect(seededRun('generate.lorem', 1)[0]).toMatch(/\./);
+    expect(seededRun('generate.lorem', 1, { mode: 'words' })[0]?.split(' ').length).toBe(12);
+    expect(seededRun('generate.lorem', 1, { mode: 'sentences', count: '1' })[0]).toMatch(/\./);
     expect(seededRun('generate.nanoid', 1, { length: '0' })[0]).toMatch(/^ERR:Length/);
     expect(seededRun('generate.nanoid', 1, { length: 'abc' })[0]).toMatch(/^ERR:Expected integer/);
+    expect(seededRun('generate.randomString', 1, { length: 'bad' })[0]).toMatch(/^ERR:Expected integer/);
+    expect(seededRun('generate.lorem', 1, { count: 'bad' })[0]).toMatch(/^ERR:Expected integer/);
     expect(seededRun('generate.randomString', 1, { length: '5', charset: '' })[0]).toMatch(/^ERR:Charset/);
     expect(seededRun('generate.lorem', 1, { mode: 'chapters', count: '1' })[0]).toMatch(/^ERR:Mode/);
     expect(seededRun('generate.lorem', 1, { mode: 'words', count: '999' })[0]).toMatch(/^ERR:Count/);

@@ -9,8 +9,10 @@ const DIST = join(ROOT, 'dist');
 const BYTES_PER_KB = 1024;
 const ENTRY_BUDGET_KB = 40;
 const CORE_BUDGET_KB = 150;
+const EXTRAS_BUDGET_KB = 100;
 const ENTRY_BUDGET_BYTES = ENTRY_BUDGET_KB * BYTES_PER_KB;
 const CORE_BUDGET_BYTES = CORE_BUDGET_KB * BYTES_PER_KB;
+const EXTRAS_BUDGET_BYTES = EXTRAS_BUDGET_KB * BYTES_PER_KB;
 
 const CJS_SHIM = [
   "'use strict';",
@@ -58,8 +60,26 @@ function isJsOutput(path: string): boolean {
   return path.endsWith('.mjs') || path.endsWith('.js');
 }
 
+function hasInputMatching(output: Metafile['outputs'][string], needle: string): boolean {
+  return Object.keys(output.inputs).some((input) => input.includes(needle));
+}
+
 function isYamlChunk(output: Metafile['outputs'][string]): boolean {
-  return Object.keys(output.inputs).some((input) => input.includes('node_modules/yaml') || input.includes('node_modules/.pnpm/yaml'));
+  return hasInputMatching(output, 'node_modules/yaml') || hasInputMatching(output, 'node_modules/.pnpm/yaml');
+}
+
+function isTomlChunk(output: Metafile['outputs'][string]): boolean {
+  return hasInputMatching(output, 'smol-toml');
+}
+
+function isExtrasChunk(output: Metafile['outputs'][string]): boolean {
+  return hasInputMatching(output, 'src/core/extras/');
+}
+
+function sumMatchingBytes(meta: Metafile, predicate: (output: Metafile['outputs'][string]) => boolean): number {
+  return Object.entries(meta.outputs)
+    .filter(([path, output]) => isJsOutput(path) && predicate(output))
+    .reduce((sum, [, output]) => sum + output.bytes, 0);
 }
 
 function checkDesktopBudget(meta: Metafile): void {
@@ -68,21 +88,22 @@ function checkDesktopBudget(meta: Metafile): void {
   const shimBytes = readFileSync(join(DIST, 'extension.js')).byteLength;
   const entryBytes = entryMeta.bytes + shimBytes;
   if (entryBytes > ENTRY_BUDGET_BYTES) throw new Error(`Desktop entry ${String(entryBytes)} B > ${String(ENTRY_BUDGET_BYTES)} B`);
-  const entryInputs = Object.keys(entryMeta.inputs);
-  if (entryInputs.some((path) => path.includes('yaml') || path.includes('noble'))) {
-    throw new Error('Desktop entry must not eagerly bundle yaml or @noble/hashes');
+  if (['yaml', 'smol-toml', 'noble', 'src/core/extras/'].some((needle) => hasInputMatching(entryMeta, needle))) {
+    throw new Error('Desktop entry must not eagerly bundle yaml, smol-toml, @noble/hashes, or src/core/extras');
   }
-  const coreBytes = Object.entries(meta.outputs)
-    .filter(([path, output]) => isJsOutput(path) && !isYamlChunk(output))
-    .reduce((sum, [, output]) => sum + output.bytes, 0) + shimBytes;
+  const coreBytes = sumMatchingBytes(meta, (out) => !isYamlChunk(out) && !isTomlChunk(out) && !isExtrasChunk(out)) + shimBytes;
   if (coreBytes > CORE_BUDGET_BYTES) throw new Error(`Desktop core ${String(coreBytes)} B > ${String(CORE_BUDGET_BYTES)} B`);
-  reportSizes({ label: 'Desktop', entryBytes, coreBytes, chunkCount: Object.keys(meta.outputs).filter(isJsOutput).length });
+  const extrasBytes = sumMatchingBytes(meta, (out) => isExtrasChunk(out) && !isTomlChunk(out));
+  if (extrasBytes > EXTRAS_BUDGET_BYTES) throw new Error(`Desktop extras ${String(extrasBytes)} B > ${String(EXTRAS_BUDGET_BYTES)} B`);
+  if (sumMatchingBytes(meta, isTomlChunk) === 0) throw new Error('smol-toml must be split into a lazy chunk');
+  reportSizes({ label: 'Desktop', entryBytes, coreBytes, extrasBytes, chunkCount: Object.keys(meta.outputs).filter(isJsOutput).length });
 }
 
 interface SizeReport {
   readonly label: string;
   readonly entryBytes: number;
   readonly coreBytes: number;
+  readonly extrasBytes: number;
   readonly chunkCount: number;
 }
 
@@ -97,7 +118,8 @@ function checkWebBudget(meta: Metafile): void {
 function reportSizes(report: SizeReport): void {
   const entryKb = (report.entryBytes / BYTES_PER_KB).toFixed(1);
   const coreKb = (report.coreBytes / BYTES_PER_KB).toFixed(1);
-  console.log(`${report.label}: entry ${entryKb} KB, core ${coreKb} KB (${String(report.chunkCount)} chunks)`);
+  const extrasKb = (report.extrasBytes / BYTES_PER_KB).toFixed(1);
+  console.log(`${report.label}: entry ${entryKb} KB, core ${coreKb} KB, extras ${extrasKb} KB (${String(report.chunkCount)} chunks)`);
 }
 
 async function main(): Promise<void> {

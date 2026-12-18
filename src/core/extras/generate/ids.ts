@@ -51,14 +51,21 @@ function randomByte(random: RandomSource): number {
   return Math.floor(random.nextFloat() * BYTE_MODULO) % BYTE_MODULO;
 }
 
-function randomBytes(random: RandomSource, count: number): number[] {
-  const bytes: number[] = [];
-  for (let i = 0; i < count; i += 1) bytes.push(randomByte(random));
+function setVersionAndVariant(bytes: Uint8Array, versionBits: number): void {
+  const versionByte = bytes[VERSION_BYTE_INDEX] ?? 0;
+  const variantByte = bytes[VARIANT_BYTE_INDEX] ?? 0;
+  bytes[VERSION_BYTE_INDEX] = (versionByte & LOW_NIBBLE_MASK) | versionBits;
+  bytes[VARIANT_BYTE_INDEX] = (variantByte & VARIANT_MASK) | VARIANT_BITS;
+}
+
+function randomByteArray(random: RandomSource, count: number): Uint8Array {
+  const bytes = new Uint8Array(count);
+  for (let i = 0; i < count; i += 1) bytes[i] = randomByte(random);
   return bytes;
 }
 
-function formatUuidBytes(bytes: readonly number[]): string {
-  const hex = bytes.map((byte) => byte.toString(HEX_RADIX).padStart(HEX_PAD_WIDTH, '0'));
+function formatUuidBytes(bytes: Uint8Array): string {
+  const hex = Array.from(bytes, (byte) => byte.toString(HEX_RADIX).padStart(HEX_PAD_WIDTH, '0'));
   const groups: string[] = [];
   let start = 0;
   for (const end of UUID_GROUP_ENDS) {
@@ -69,7 +76,7 @@ function formatUuidBytes(bytes: readonly number[]): string {
   return groups.join('-');
 }
 
-function writeTimestampBytes(bytes: number[], nowMs: number): void {
+function writeTimestampBytes(bytes: Uint8Array, nowMs: number): void {
   let remaining = Math.max(0, Math.floor(nowMs));
   for (let index = TIMESTAMP_BYTE_COUNT - 1; index >= 0; index -= 1) {
     bytes[index] = remaining % BYTE_MODULO;
@@ -78,21 +85,15 @@ function writeTimestampBytes(bytes: number[], nowMs: number): void {
 }
 
 export function generateUuidV4(random: RandomSource): string {
-  const bytes = randomBytes(random, UUID_BYTE_COUNT);
-  const versionByte = bytes[VERSION_BYTE_INDEX] ?? 0;
-  const variantByte = bytes[VARIANT_BYTE_INDEX] ?? 0;
-  bytes[VERSION_BYTE_INDEX] = (versionByte & LOW_NIBBLE_MASK) | UUID_V4_VERSION_BITS;
-  bytes[VARIANT_BYTE_INDEX] = (variantByte & VARIANT_MASK) | VARIANT_BITS;
+  const bytes = randomByteArray(random, UUID_BYTE_COUNT);
+  setVersionAndVariant(bytes, UUID_V4_VERSION_BITS);
   return formatUuidBytes(bytes);
 }
 
 export function generateUuidV7(random: RandomSource, nowMs: number): string {
-  const bytes = randomBytes(random, UUID_BYTE_COUNT);
+  const bytes = randomByteArray(random, UUID_BYTE_COUNT);
   writeTimestampBytes(bytes, nowMs);
-  const versionByte = bytes[VERSION_BYTE_INDEX] ?? 0;
-  const variantByte = bytes[VARIANT_BYTE_INDEX] ?? 0;
-  bytes[VERSION_BYTE_INDEX] = (versionByte & LOW_NIBBLE_MASK) | UUID_V7_VERSION_BITS;
-  bytes[VARIANT_BYTE_INDEX] = (variantByte & VARIANT_MASK) | VARIANT_BITS;
+  setVersionAndVariant(bytes, UUID_V7_VERSION_BITS);
   return formatUuidBytes(bytes);
 }
 
@@ -100,13 +101,13 @@ export function generateUlid(random: RandomSource, nowMs: number): string {
   let remaining = Math.max(0, Math.floor(nowMs));
   const timeChars = new Array<string>(ULID_TIME_CHARS);
   for (let index = ULID_TIME_CHARS - 1; index >= 0; index -= 1) {
-    timeChars[index] = CROCKFORD_ALPHABET[remaining % CROCKFORD_RADIX] ?? '0';
+    timeChars[index] = CROCKFORD_ALPHABET.charAt(remaining % CROCKFORD_RADIX);
     remaining = Math.floor(remaining / CROCKFORD_RADIX);
   }
   const randomChars: string[] = [];
   for (let i = 0; i < ULID_RANDOM_CHARS; i += 1) {
     const pick = Math.floor(random.nextFloat() * CROCKFORD_RADIX) % CROCKFORD_RADIX;
-    randomChars.push(CROCKFORD_ALPHABET[pick] ?? '0');
+    randomChars.push(CROCKFORD_ALPHABET.charAt(pick));
   }
   return `${timeChars.join('')}${randomChars.join('')}`;
 }
@@ -119,7 +120,7 @@ function sampleFromAlphabet(random: RandomSource, alphabet: string, length: numb
   const out: string[] = [];
   for (let i = 0; i < length; i += 1) {
     const index = Math.floor(random.nextFloat() * alphabet.length) % alphabet.length;
-    out.push(alphabet[index] ?? alphabet[0] ?? '');
+    out.push(alphabet.charAt(index));
   }
   return ok(out.join(''));
 }

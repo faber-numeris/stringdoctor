@@ -103,4 +103,18 @@ suite('StringDoctor Integration', () => {
     );
     assert.ok(actions.some((action) => action.title.includes('Replace with decoded')));
   });
+
+  test('executes Phase 3 extras commands (Go struct converter and multi-cursor UUID generator)', async () => {
+    const goEditor = await openEditor('{"user_id":1}');
+    await vscode.commands.executeCommand('stringdoctor.convert.jsonToGo');
+    assert.ok(goEditor.document.getText().includes('type Root struct'));
+
+    const uuidEditor = await openEditor('\n');
+    uuidEditor.selections = [new vscode.Selection(0, 0, 0, 0), new vscode.Selection(1, 0, 1, 0)];
+    await vscode.commands.executeCommand('stringdoctor.generate.uuidV4');
+    const lines = uuidEditor.document.getText().split('\n');
+    assert.equal(lines.length, 2);
+    assert.notEqual(lines[0], lines[1]);
+    assert.match(lines[0] ?? '', /^[0-9a-f-]{36}$/);
+  });
 });

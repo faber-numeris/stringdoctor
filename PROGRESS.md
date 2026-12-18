@@ -24,7 +24,7 @@
 - [x] Multi-cursor helpers (`cursor.*`)
 
 ## Phase 3 (v1.2.0) — Extras
-- [ ] Converters (`convert.*`, Go struct, TS, Zod, TOML, CSV, query string, cURL, .env/K8s)
-- [ ] Generators (UUID v4/v7, ULID, nanoid, random, lorem, fake data)
-- [ ] List conversion (`list.*`)
-- [ ] Utilities (`util.*`)
+- [x] Converters (`convert.*`, Go struct, TS, Zod, TOML, CSV, query string, cURL, .env/K8s)
+- [x] Generators (`generate.*`: UUID v4/v7, ULID, nanoid, random string, lorem, fake data)
+- [x] List conversion (`list.*`, bidirectional + languageId quote defaults)
+- [x] Utilities (`util.*`: cron explainer, bytes/px/radix/duration toggles, reflow, affix)

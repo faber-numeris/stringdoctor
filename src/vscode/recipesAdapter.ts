@@ -2,6 +2,7 @@
 // Example: executeRecipe({ recipe, editor, settings, runtime, previewMode, previewController }).
 import * as vscode from 'vscode';
 import type { Command, RunContext } from '../core/command';
+import type { ExtrasModuleKey } from '../core/extras/registry';
 import { BUILTIN_RECIPES } from '../core/recipes/builtins';
 import { type CommandLookup, runRecipe, validateRecipe } from '../core/recipes/engine';
 import type { Recipe, RecipeStep } from '../core/recipes/types';
@@ -16,6 +17,12 @@ import type { RuntimeServices } from './services/runtimeServices';
 import type { ExtensionSettings } from './settings';
 
 const KNOWN_MODULES = new Set<string>(['case', 'escape', 'encode', 'numbers', 'sort', 'align', 'filter', 'misc']);
+const EXTRAS_PREFIX_MAP: Readonly<Record<string, ExtrasModuleKey>> = {
+  convert: 'extras.convert',
+  generate: 'extras.generate',
+  list: 'extras.list',
+  util: 'extras.util',
+};
 const JSON_INDENT = 2;
 const DEFAULT_TAB_SIZE = 4;
 const DEFAULT_RECENT_COUNT = 3;
@@ -34,23 +41,34 @@ function allRecipes(settings: ExtensionSettings): readonly Recipe[] {
   return [...BUILTIN_RECIPES, ...settings.recipes];
 }
 
-function moduleForOp(op: string): ModuleKey | undefined {
+function moduleForOp(op: string): string | undefined {
   if (op === 'filter.jsonYaml') return 'filterYaml';
+  if (op === 'convert.jsonToml') return 'extras.convertToml';
   const prefix = op.split('.')[0] ?? '';
-  return KNOWN_MODULES.has(prefix) ? (prefix as ModuleKey) : undefined;
+  if (KNOWN_MODULES.has(prefix)) return prefix;
+  return EXTRAS_PREFIX_MAP[prefix];
 }
 
-async function buildLookupForRecipes(recipes: readonly Recipe[]): Promise<CommandLookup> {
-  const needed = new Set<ModuleKey>();
+function collectModuleKeys(recipes: readonly Recipe[]): Set<string> {
+  const needed = new Set<string>();
   for (const recipe of recipes) {
     for (const step of recipe.steps) {
       const moduleKey = moduleForOp(step.op);
       if (moduleKey !== undefined) needed.add(moduleKey);
     }
   }
+  return needed;
+}
+
+async function buildLookupForRecipes(recipes: readonly Recipe[]): Promise<CommandLookup> {
+  const needed = collectModuleKeys(recipes);
   const map = new Map<string, Command>();
+  const extrasNeeded = [...needed].some((key) => key.startsWith('extras.'));
+  const extrasLoader = extrasNeeded ? (await import('../core/extras/registry')).loadExtrasModule : undefined;
   for (const key of needed) {
-    const commands = await loadCommandModule(key);
+    const commands = key.startsWith('extras.') && extrasLoader !== undefined
+      ? await extrasLoader(key as ExtrasModuleKey)
+      : await loadCommandModule(key as ModuleKey);
     for (const command of commands) map.set(command.id, command);
   }
   return map;
@@ -75,6 +93,7 @@ function recipeContext(editor: vscode.TextEditor, settings: ExtensionSettings, r
     services: { hash: { hashHex: () => '' }, random: runtime.random, now: runtime.now },
     tabSize,
     args: {},
+    languageId: editor.document.languageId,
   };
 }
 

@@ -2,6 +2,7 @@
 // Example: registerCommands({ context, runtime, statusBar, preview }) registers everything with minimal startup work.
 import * as vscode from 'vscode';
 import type { Command } from '../core/command';
+import type { ExtrasModuleKey } from '../core/extras/registry';
 import { BUILTIN_RECIPES } from '../core/recipes/builtins';
 import type { Recipe, RecipeStep } from '../core/recipes/types';
 import { loadCommandModule, type ModuleKey } from '../core/registry';
@@ -33,7 +34,7 @@ interface RegistryState {
   readonly runtime: RuntimeServices;
   readonly statusBar: StatusBarController;
   readonly preview: PreviewController;
-  readonly modules: Map<ModuleKey, readonly Command[]>;
+  readonly modules: Map<string, readonly Command[]>;
   readonly recentSteps: RecipeStep[];
   hashProvider: HashProvider | undefined;
   lastAction: LastAction | undefined;
@@ -54,15 +55,17 @@ async function recordUsage(registry: RegistryState, action: LastAction, recordSt
   await registry.context.globalState.update(MRU_STATE_KEY, recent);
 }
 
-async function getModuleCommands(registry: RegistryState, module: ModuleKey): Promise<readonly Command[]> {
+async function getModuleCommands(registry: RegistryState, module: string): Promise<readonly Command[]> {
   const cached = registry.modules.get(module);
   if (cached !== undefined) return cached;
-  const loaded = await loadCommandModule(module);
+  const loaded = module.startsWith('extras.')
+    ? await (await import('../core/extras/registry')).loadExtrasModule(module as ExtrasModuleKey)
+    : await loadCommandModule(module as ModuleKey);
   registry.modules.set(module, loaded);
   return loaded;
 }
 
-async function hashForModule(registry: RegistryState, module: ModuleKey): Promise<HashProvider> {
+async function hashForModule(registry: RegistryState, module: string): Promise<HashProvider> {
   if (module !== 'encode') return NOOP_HASH;
   registry.hashProvider ??= await registry.runtime.loadHashProvider();
   return registry.hashProvider;
@@ -108,11 +111,10 @@ async function executeIndexedCommand(
   if (entry.module === 'adapter') return runAdapterCommand(registry, entry.id, entry.title);
   const editor = vscode.window.activeTextEditor;
   if (editor === undefined) return;
-  const moduleKey = entry.module as ModuleKey;
-  const command = (await getModuleCommands(registry, moduleKey)).find((candidate) => candidate.id === entry.id);
+  const command = (await getModuleCommands(registry, entry.module)).find((candidate) => candidate.id === entry.id);
   if (command === undefined) return;
   const settings = readSettings();
-  const hashProvider = await hashForModule(registry, moduleKey);
+  const hashProvider = await hashForModule(registry, entry.module);
   const outcome = await runCoreCommand({
     command, editor, settings, runtime: registry.runtime, state: registry.context.globalState, hashProvider,
     previewMode: options.previewMode ?? 'apply', previewController: registry.preview,

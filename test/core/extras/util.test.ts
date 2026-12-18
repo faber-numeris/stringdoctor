@@ -1,6 +1,7 @@
 // Unit tests for Phase 3 developer utilities (`util.*`): cron, units, bases, reflow, affix.
 import { describe, expect, it } from 'vitest';
 import { UTIL_COMMANDS } from '../../../src/core/extras/util/commands';
+import { togglePxRem } from '../../../src/core/extras/util/units';
 import { createRunner, makeContext } from '../../helpers';
 
 const run = (id: string, text: string, args: Record<string, string> = {}) =>
@@ -14,6 +15,10 @@ describe('cron explainer', () => {
     expect(run('util.explainCron', '30 14 1,15 JAN,DEC 0,7')).toBe(
       'At 14:30, on day 1, 15 of the month, in January, December, Sunday, Sunday',
     );
+    expect(run('util.explainCron', '0-30/10 9-17 * JAN-MAR 1-5')).toBe(
+      'every 10 minutes (0 through 30), hour 9 through 17, in January through March, Monday through Friday',
+    );
+    expect(run('util.explainCron', '* 9 * * *')).toBe('every minute, hour 9');
   });
 
   it('rejects invalid field counts, out-of-range numbers, reversed ranges, and bad steps', () => {
@@ -87,5 +92,20 @@ describe('line reflow and prefix/suffix utilities', () => {
 
   it('adds prefix and suffix to every line', () => {
     expect(run('util.affixLines', 'one\ntwo', { prefix: '<li>', suffix: '</li>' })).toBe('<li>one</li>\n<li>two</li>');
+  });
+
+  it('handles duration zero/compound, default reflow width, and default affixes', () => {
+    expect(run('util.toggleDuration', '0')).toBe('0s');
+    expect(run('util.toggleDuration', '2d 3h 4m 5s 500ms')).toBe('183845.5s');
+    expect(run('util.toggleDuration', '500ms')).toBe('0.5s');
+    expect(run('util.toggleBytes', '0')).toBe('0 B');
+    expect(run('util.toggleBytes', '512 B')).toBe('512');
+    expect(run('util.togglePxRem', '-1.5rem')).toBe('-24px');
+    expect(togglePxRem('16px', 0).ok).toBe(false);
+    expect(run('util.toDecimal', '+0b101')).toBe('5');
+    expect(run('util.reflowLines', '  indented words\n\nplain single\n  another block\n')).toContain('indented words');
+    expect(run('util.reflowLines', 'word\nsuperlongunbreakabletoken here', { width: '12' })).toBe('word\nsuperlongunbreakabletoken\nhere');
+    expect(run('util.reflowLines', 'word', { width: 'bad' })).toMatch(/^ERR:Expected integer/);
+    expect(run('util.affixLines', 'one\ntwo')).toBe('one\ntwo');
   });
 });

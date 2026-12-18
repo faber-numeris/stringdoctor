@@ -65,10 +65,77 @@ describe('converter round-trips and edge cases', () => {
     expect(run('convert.jsonToTs', ['{bad'])[0]).toMatch(/^ERR:/);
     expect(run('convert.jsonToZod', ['{bad'])[0]).toMatch(/^ERR:/);
     expect(run('convert.jsonToml', ['[1, 2]'])[0]).toMatch(/^ERR:TOML root/);
+    expect(run('convert.jsonToml', ['= bad ='])[0]).toMatch(/^ERR:/);
     expect(run('convert.jsonCsv', ['[1, 2]'])[0]).toMatch(/^ERR:Every array element/);
+    expect(run('convert.jsonCsv', ['{}'])[0]).toMatch(/^ERR:Expected a non-empty/);
+    expect(run('convert.jsonCsv', [''])[0]).toMatch(/^ERR:Input is empty/);
     expect(run('convert.queryJson', ['%ZZ'])[0]).toMatch(/^ERR:Invalid percent/);
     expect(run('convert.curlFetch', ['wget https://a.b'])[0]).toMatch(/^ERR:Could not parse/);
+    expect(run('convert.curlToGoHttp', ['wget https://a.b'])[0]).toMatch(/^ERR:Expected a curl/);
+    expect(run('convert.curlFetch', ['curl https://a.b -H badheader'])[0]).toBe('fetch("https://a.b");');
+    expect(run('convert.curlFetch', ['fetch("https://a.b", {bad})'])[0]).toMatch(/^ERR:fetch\(\) options/);
+    expect(run('convert.curlFetch', ['notFetch()'])[0]).toMatch(/^ERR:Could not parse/);
     expect(run('convert.curlToGoHttp', ['curl -X GET'])[0]).toMatch(/^ERR:Could not find URL/);
     expect(run('convert.envJson', ['NOT_AN_ENV_LINE'])[0]).toMatch(/^ERR:Invalid \.env/);
+    expect(run('convert.envJson', ['   '])[0]).toMatch(/^ERR:Input is empty/);
+    expect(run('convert.envJson', ['# only comments\n'])[0]).toMatch(/^ERR:No environment/);
+    expect(run('convert.envJson', ['{bad}'])[0]).toMatch(/^ERR:/);
+    expect(run('convert.envToK8sConfigMap', ['BAD'])[0]).toMatch(/^ERR:/);
+    expect(run('convert.envToK8sSecret', ['BAD'])[0]).toMatch(/^ERR:/);
+  });
+
+  it('handles complex shapes, quotes, long curl flags, and edge inputs', () => {
+    const complex = JSON.stringify([
+      {
+        '1st-key': {},
+        emptyArr: [],
+        arr: [[1], [2.5]],
+        nested: { a: 1, dt: '2026-01-01T00:00:00Z' },
+        mix: [1, 'x', true, null],
+      },
+      {
+        '1st-key': { dup: true },
+        nested: { a: 2, dt: 'plain', extra: null },
+        mix: [null, 'y', [false]],
+      },
+    ]);
+    const tsOut = run('convert.jsonToTs', [complex])[0] ?? '';
+    expect(tsOut).toContain('export type Root =');
+    expect(tsOut).toContain('"1st-key":');
+    const zodOut = run('convert.jsonToZod', [complex])[0] ?? '';
+    expect(zodOut).toContain('z.object(');
+    expect(run('convert.jsonToZod', ['{}'])[0]).toContain('z.object({})');
+    expect(zodOut).toContain('"1st-key":');
+
+    expect(run('convert.jsonToTs', ['{"nested":{"x":1},"nested2":{"y":2},"a":{"z":1},"a2":{"z":2},"_":[{"$":1}]}'])[0]).toContain(
+      'export interface',
+    );
+
+    const longCurl = 'curl --request PUT --url "https://api.test/v\\"1\\"" --header "X-Test: val" --user "u:p" --data-raw "hello"';
+    const fetchOut = run('convert.curlFetch', [longCurl])[0] ?? '';
+    expect(fetchOut).toContain('"method": "PUT"');
+    expect(fetchOut).toContain('"Authorization": "Basic ');
+    expect(run('convert.curlFetch', ['curl -G -u a:b --data "q=1" https://api.test/s'])[0]).toContain('"method": "GET"');
+    expect(run('convert.curlFetch', ['fetch("https://api.test", {"body":{"a":1}})'])[0]).toContain('-d \'{"a":1}\'');
+    expect(run('convert.curlToGoHttp', ['curl https://api.test -d "hi"'])[0]).toContain('"POST"');
+
+    const csvCrlf = 'name,note\r\n"A,B","say ""hi"""\r\nC,123';
+    const csvParsed = run('convert.jsonCsv', [csvCrlf])[0] ?? '';
+    expect(csvParsed).toContain('"say \\"hi\\""');
+    expect(run('convert.jsonCsv', ['[{"a":null,"b":true,"c":{"k":1}}]'])[0]).toBe('a,b,c\n,true,"{""k"":1}"');
+
+    const envRes = run('convert.envJson', ["SINGLE='val' # kept\nDOUBLE=\"line\\nnext\"\nPLAIN=ok # inline comment\n"])[0] ?? '';
+    expect(envRes).toContain('"PLAIN": "ok"');
+    expect(run('convert.envJson', ['{"A":null,"B":{"x":1}}'])[0]).toBe('A=\nB="{\\"x\\":1}"');
+    expect(run('convert.envToK8sConfigMap', ['A=1'], { name: '!!!' })[0]).toContain('name: app-env');
+
+    expect(run('convert.queryJson', ['?empty=&a=1&b=two'])[0]).toContain('"empty": ""');
+    expect(run('convert.queryJson', ['?&&flag&k=v+1'])[0]).toContain('"flag": ""');
+    expect(run('convert.queryJson', ['?'])[0]).toBe('{}');
+    expect(run('convert.queryJson', [''])[0]).toMatch(/^ERR:Input is empty/);
+    expect(run('convert.queryJson', ['{bad}'])[0]).toMatch(/^ERR:/);
+    expect(run('convert.queryJson', ['{"a":null,"b":true,"arr":[1,2],"obj":{"x":1}}'])[0]).toBe('b=true&arr=1&arr=2&obj=%7B%22x%22%3A1%7D');
+    expect(run('convert.jsonToml', [''])[0]).toMatch(/^ERR:Input is empty/);
+    expect(run('convert.jsonToGo', ['{"same":{"a":1},"Same":{"b":2},"empty":{},"emptyArr":[]}'])[0]).toContain('type Same');
   });
 });

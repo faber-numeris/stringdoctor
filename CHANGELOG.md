@@ -3,6 +3,15 @@
 All notable changes to StringDoctor will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/) and [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [1.2.0] - 2026-12-18
+
+### Added
+- **Converters (`convert.*`)**: Pure converters with golden tests for JSON -> Go struct (`omitempty`, pointer-for-optional, `time.Time`), JSON -> TypeScript interface, JSON -> Zod schema, lazy JSON <-> TOML (`smol-toml`), lossless RFC 4180 JSON <-> CSV, query string <-> JSON, cURL <-> `fetch()`, cURL -> Go `net/http`, `.env` <-> JSON, and `.env` -> sanitized Kubernetes `ConfigMap`/`Secret`.
+- **Generators (`generate.*`)**: Multi-cursor-aware generators (one distinct value per caret in one atomic edit) for UUID v4, UUID v7, ULID, NanoID, random string (presets or custom charset), Lorem Ipsum (`words`/`sentences`/`paragraphs`), fake names, fake emails, and fake street addresses backed by injected `Services.random` and `Services.now`.
+- **List conversion (`list.*`)**: Bidirectional converter between plain lines/comma/whitespace lists, JSON arrays, Go `[]string{...}`, SQL `IN (...)` (with `''` escaping), Python lists/tuples (picking `'` vs `"` from `document.languageId`), and comma-joined lines.
+- **Utilities (`util.*`)**: Standard 5-field cron plain-language explainer, binary `bytes` <-> human size, `px` <-> `rem`, `BigInt` bin/oct/dec/hex radix converter, duration <-> seconds, comment-prefix-aware line reflow (`//`, `#`, `*`, `--`), and per-line prefix/suffix wrapping.
+- **Lazy Extras Boundary**: All Phase 3 modules live in `src/core/extras/` behind `core-no-extras` in `.dependency-cruiser.cjs` and load dynamically via `src/core/extras/registry.ts`.
+
 ## [1.1.0] - 2026-12-18
 
 ### Added

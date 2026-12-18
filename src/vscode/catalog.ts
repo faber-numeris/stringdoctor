@@ -23,6 +23,10 @@ export const GROUPS: readonly GroupInfo[] = [
   { key: 'misc', title: 'Other' },
   { key: 'recipes', title: 'Recipes' },
   { key: 'cursor', title: 'Multi-cursor' },
+  { key: 'convert', title: 'Converters' },
+  { key: 'generate', title: 'Generators' },
+  { key: 'list', title: 'List conversion' },
+  { key: 'util', title: 'Utilities' },
 ];
 
 export const ADAPTER_COMMANDS: readonly AdapterCommand[] = [

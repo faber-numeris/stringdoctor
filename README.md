@@ -229,6 +229,63 @@ All other commands are unbound by default and fully bindable in VS Code Keyboard
 | Select all regex matches in selection | `stringdoctor.cursor.selectRegexMatches` | editor |
 | Insert line numbers / sequence | `stringdoctor.cursor.insertLineNumbers` | editor |
 
+### Converters
+
+| Command | Id | Acts on |
+| --- | --- | --- |
+| JSON -> Go struct | `stringdoctor.convert.jsonToGo` | lines or whole document |
+| JSON -> TypeScript interface | `stringdoctor.convert.jsonToTs` | lines or whole document |
+| JSON -> Zod schema | `stringdoctor.convert.jsonToZod` | lines or whole document |
+| JSON <-> CSV | `stringdoctor.convert.jsonCsv` | lines or whole document |
+| Query string <-> JSON | `stringdoctor.convert.queryJson` | lines or whole document |
+| cURL <-> fetch() | `stringdoctor.convert.curlFetch` | lines or whole document |
+| cURL -> Go net/http | `stringdoctor.convert.curlToGoHttp` | lines or whole document |
+| .env <-> JSON | `stringdoctor.convert.envJson` | lines or whole document |
+| .env -> Kubernetes ConfigMap | `stringdoctor.convert.envToK8sConfigMap` | lines or whole document |
+| .env -> Kubernetes Secret | `stringdoctor.convert.envToK8sSecret` | lines or whole document |
+| JSON <-> TOML | `stringdoctor.convert.jsonToml` | lines or whole document |
+
+### Generators
+
+| Command | Id | Acts on |
+| --- | --- | --- |
+| Generate UUID v4 | `stringdoctor.generate.uuidV4` | cursor |
+| Generate UUID v7 | `stringdoctor.generate.uuidV7` | cursor |
+| Generate ULID | `stringdoctor.generate.ulid` | cursor |
+| Generate NanoID | `stringdoctor.generate.nanoid` | cursor |
+| Generate random string… | `stringdoctor.generate.randomString` | cursor |
+| Generate Lorem Ipsum… | `stringdoctor.generate.lorem` | cursor |
+| Generate fake name | `stringdoctor.generate.fakeName` | cursor |
+| Generate fake email | `stringdoctor.generate.fakeEmail` | cursor |
+| Generate fake address | `stringdoctor.generate.fakeAddress` | cursor |
+
+### List conversion
+
+| Command | Id | Acts on |
+| --- | --- | --- |
+| List -> JSON array | `stringdoctor.list.toJsonArray` | lines or whole document |
+| List -> Go []string | `stringdoctor.list.toGoSlice` | lines or whole document |
+| List -> SQL IN (...) | `stringdoctor.list.toSqlIn` | lines or whole document |
+| List -> Python list | `stringdoctor.list.toPythonList` | lines or whole document |
+| List -> Python tuple | `stringdoctor.list.toPythonTuple` | lines or whole document |
+| List -> comma-joined | `stringdoctor.list.toCommaJoined` | lines or whole document |
+| List -> lines | `stringdoctor.list.toLines` | lines or whole document |
+
+### Utilities
+
+| Command | Id | Acts on |
+| --- | --- | --- |
+| Explain cron expression | `stringdoctor.util.explainCron` | each selection |
+| Bytes <-> human size | `stringdoctor.util.toggleBytes` | each selection |
+| px <-> rem | `stringdoctor.util.togglePxRem` | each selection |
+| Integer -> binary (0b) | `stringdoctor.util.toBinary` | each selection |
+| Integer -> octal (0o) | `stringdoctor.util.toOctal` | each selection |
+| Integer -> decimal | `stringdoctor.util.toDecimal` | each selection |
+| Integer -> hex (0x) | `stringdoctor.util.toHex` | each selection |
+| Duration <-> seconds | `stringdoctor.util.toggleDuration` | each selection |
+| Reflow / wrap lines… | `stringdoctor.util.reflowLines` | lines or whole document |
+| Add prefix/suffix to lines… | `stringdoctor.util.affixLines` | whole lines |
+
 <!-- gen:commands:end -->
 
 ## Settings

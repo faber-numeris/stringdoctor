@@ -48,7 +48,11 @@ describe('list conversion forward and reverse', () => {
 
   it('returns clear errors on malformed quoted lists without throwing', () => {
     expect(runWithLang('list.toLines', "['unterminated]")).toMatch(/^ERR:Unterminated/);
+    expect(runWithLang('list.toLines', "['a' 'b']")).toMatch(/^ERR:Expected ','/);
+    expect(runWithLang('list.toLines', '(1, 2)')).toMatch(/^ERR:Expected quoted/);
     expect(runWithLang('list.toLines', "['unclosed")).toMatch(/^ERR:Could not parse/);
     expect(runWithLang('list.toLines', '{invalid}')).toMatch(/^ERR:Could not parse/);
+    expect(runWithLang('list.toLines', '["a", 123, true]')).toBe('a\n123\ntrue');
+    expect(runWithLang('list.toLines', '"alpha", \'beta\', gamma')).toBe('alpha\nbeta\ngamma');
   });
 });
