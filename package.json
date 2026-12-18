@@ -105,6 +105,11 @@
         "category": "%stringdoctor.category%"
       },
       {
+        "command": "stringdoctor.case.toPascal",
+        "title": "%stringdoctor.case.toPascal.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
         "command": "stringdoctor.case.toSnake",
         "title": "%stringdoctor.case.toSnake.title%",
         "category": "%stringdoctor.category%"
@@ -122,6 +127,11 @@
       {
         "command": "stringdoctor.case.toCapitalizedSnake",
         "title": "%stringdoctor.case.toCapitalizedSnake.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.toSpringBootEnv",
+        "title": "%stringdoctor.case.toSpringBootEnv.title%",
         "category": "%stringdoctor.category%"
       },
       {
@@ -881,40 +891,48 @@
           "group": "1_commands@10"
         },
         {
-          "command": "stringdoctor.case.toSnake",
+          "command": "stringdoctor.case.toPascal",
           "group": "1_commands@11"
         },
         {
-          "command": "stringdoctor.case.toKebab",
+          "command": "stringdoctor.case.toSnake",
           "group": "1_commands@12"
         },
         {
-          "command": "stringdoctor.case.toScreamingSnake",
+          "command": "stringdoctor.case.toKebab",
           "group": "1_commands@13"
         },
         {
-          "command": "stringdoctor.case.toCapitalizedSnake",
+          "command": "stringdoctor.case.toScreamingSnake",
           "group": "1_commands@14"
         },
         {
-          "command": "stringdoctor.case.capitalize",
+          "command": "stringdoctor.case.toCapitalizedSnake",
           "group": "1_commands@15"
         },
         {
-          "command": "stringdoctor.case.lower",
+          "command": "stringdoctor.case.toSpringBootEnv",
           "group": "1_commands@16"
         },
         {
-          "command": "stringdoctor.case.upper",
+          "command": "stringdoctor.case.capitalize",
           "group": "1_commands@17"
         },
         {
-          "command": "stringdoctor.case.invert",
+          "command": "stringdoctor.case.lower",
           "group": "1_commands@18"
         },
         {
-          "command": "stringdoctor.case.title",
+          "command": "stringdoctor.case.upper",
           "group": "1_commands@19"
+        },
+        {
+          "command": "stringdoctor.case.invert",
+          "group": "1_commands@20"
+        },
+        {
+          "command": "stringdoctor.case.title",
+          "group": "1_commands@21"
         }
       ],
       "stringdoctor.submenu.escape": [

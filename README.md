@@ -26,10 +26,12 @@ Press `Alt+M` to open the menu, `Alt+Shift+M` to repeat the last action.
 | Toggle First word capitalized / camelCase | `stringdoctor.case.toggleFirstCapitalizedCamel` | each selection |
 | Toggle Words Capitalized / camelCase | `stringdoctor.case.toggleCapitalizedWordsCamel` | each selection |
 | To camelCase | `stringdoctor.case.toCamel` | each selection |
+| To PascalCase | `stringdoctor.case.toPascal` | each selection |
 | To snake_case | `stringdoctor.case.toSnake` | each selection |
 | To kebab-case | `stringdoctor.case.toKebab` | each selection |
 | To SCREAMING_SNAKE_CASE | `stringdoctor.case.toScreamingSnake` | each selection |
 | To Capitalized_Snake_Case | `stringdoctor.case.toCapitalizedSnake` | each selection |
+| To Spring Boot System Env Variable | `stringdoctor.case.toSpringBootEnv` | each selection |
 | Capitalize | `stringdoctor.case.capitalize` | each selection |
 | lower case | `stringdoctor.case.lower` | each selection |
 | UPPER CASE | `stringdoctor.case.upper` | each selection |

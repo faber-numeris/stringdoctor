@@ -21,10 +21,12 @@ const TOGGLES: readonly (readonly [string, string, string])[] = [
 
 const DIRECT_FORMATS: readonly (readonly [string, string])[] = [
   ['toCamel', 'camelCase'],
+  ['toPascal', 'PascalCase'],
   ['toSnake', 'snake_case'],
   ['toKebab', 'kebab-case'],
   ['toScreamingSnake', 'SCREAMING_SNAKE_CASE'],
   ['toCapitalizedSnake', 'Capitalized_Snake_Case'],
+  ['toSpringBootEnv', 'Spring Boot System Env Variable'],
 ];
 
 function caseOptions(context: RunContext): { readonly acronyms: 'preserve' | 'normalize' } {
