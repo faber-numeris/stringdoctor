@@ -21,10 +21,12 @@
   "browser": "./dist/extension.web.js",
   "packageManager": "pnpm@9.15.9",
   "scripts": {
-    "lint": "eslint src test",
+    "lint": "eslint src test scripts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "deps": "depcruise src --config .dependency-cruiser.cjs"
+    "deps": "depcruise src --config .dependency-cruiser.cjs",
+    "gen": "tsx scripts/gen.ts",
+    "gen:check": "tsx scripts/gen.ts --check"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -36,6 +38,7 @@
     "eslint": "^10.17.0",
     "fast-check": "^5.0.1",
     "knip": "^6.56.2",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
@@ -43,5 +46,1510 @@
   "dependencies": {
     "@noble/hashes": "^2.5.1",
     "yaml": "^2.9.1"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "stringdoctor.case.switch",
+        "title": "%stringdoctor.case.switch.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.toggleScreamingCamel",
+        "title": "%stringdoctor.case.toggleScreamingCamel.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.toggleSnakeCamel",
+        "title": "%stringdoctor.case.toggleSnakeCamel.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.toggleKebabSnake",
+        "title": "%stringdoctor.case.toggleKebabSnake.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.toggleKebabCamel",
+        "title": "%stringdoctor.case.toggleKebabCamel.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.toggleDotCamel",
+        "title": "%stringdoctor.case.toggleDotCamel.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.togglePascalCamel",
+        "title": "%stringdoctor.case.togglePascalCamel.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.toggleLowerWordsCamel",
+        "title": "%stringdoctor.case.toggleLowerWordsCamel.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.toggleFirstCapitalizedCamel",
+        "title": "%stringdoctor.case.toggleFirstCapitalizedCamel.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.toggleCapitalizedWordsCamel",
+        "title": "%stringdoctor.case.toggleCapitalizedWordsCamel.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.toCamel",
+        "title": "%stringdoctor.case.toCamel.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.toSnake",
+        "title": "%stringdoctor.case.toSnake.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.toKebab",
+        "title": "%stringdoctor.case.toKebab.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.toScreamingSnake",
+        "title": "%stringdoctor.case.toScreamingSnake.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.toCapitalizedSnake",
+        "title": "%stringdoctor.case.toCapitalizedSnake.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.capitalize",
+        "title": "%stringdoctor.case.capitalize.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.lower",
+        "title": "%stringdoctor.case.lower.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.upper",
+        "title": "%stringdoctor.case.upper.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.invert",
+        "title": "%stringdoctor.case.invert.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.title",
+        "title": "%stringdoctor.case.title.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.java",
+        "title": "%stringdoctor.escape.java.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.unescapeJava",
+        "title": "%stringdoctor.escape.unescapeJava.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.toggleJava",
+        "title": "%stringdoctor.escape.toggleJava.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.javascript",
+        "title": "%stringdoctor.escape.javascript.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.unescapeJavascript",
+        "title": "%stringdoctor.escape.unescapeJavascript.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.toggleJavascript",
+        "title": "%stringdoctor.escape.toggleJavascript.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.csharp",
+        "title": "%stringdoctor.escape.csharp.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.unescapeCsharp",
+        "title": "%stringdoctor.escape.unescapeCsharp.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.toggleCsharp",
+        "title": "%stringdoctor.escape.toggleCsharp.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.csharpVerbatim",
+        "title": "%stringdoctor.escape.csharpVerbatim.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.unescapeCsharpVerbatim",
+        "title": "%stringdoctor.escape.unescapeCsharpVerbatim.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.toggleCsharpVerbatim",
+        "title": "%stringdoctor.escape.toggleCsharpVerbatim.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.csharpInterpolated",
+        "title": "%stringdoctor.escape.csharpInterpolated.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.unescapeCsharpInterpolated",
+        "title": "%stringdoctor.escape.unescapeCsharpInterpolated.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.toggleCsharpInterpolated",
+        "title": "%stringdoctor.escape.toggleCsharpInterpolated.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.html",
+        "title": "%stringdoctor.escape.html.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.unescapeHtml",
+        "title": "%stringdoctor.escape.unescapeHtml.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.toggleHtml",
+        "title": "%stringdoctor.escape.toggleHtml.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.json",
+        "title": "%stringdoctor.escape.json.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.unescapeJson",
+        "title": "%stringdoctor.escape.unescapeJson.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.toggleJson",
+        "title": "%stringdoctor.escape.toggleJson.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.xml",
+        "title": "%stringdoctor.escape.xml.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.unescapeXml",
+        "title": "%stringdoctor.escape.unescapeXml.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.toggleXml",
+        "title": "%stringdoctor.escape.toggleXml.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.sql",
+        "title": "%stringdoctor.escape.sql.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.unescapeSql",
+        "title": "%stringdoctor.escape.unescapeSql.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.toggleSql",
+        "title": "%stringdoctor.escape.toggleSql.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.sqlLike",
+        "title": "%stringdoctor.escape.sqlLike.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.unescapeSqlLike",
+        "title": "%stringdoctor.escape.unescapeSqlLike.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.toggleSqlLike",
+        "title": "%stringdoctor.escape.toggleSqlLike.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.phpDouble",
+        "title": "%stringdoctor.escape.phpDouble.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.unescapePhpDouble",
+        "title": "%stringdoctor.escape.unescapePhpDouble.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.togglePhpDouble",
+        "title": "%stringdoctor.escape.togglePhpDouble.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.phpSingle",
+        "title": "%stringdoctor.escape.phpSingle.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.unescapePhpSingle",
+        "title": "%stringdoctor.escape.unescapePhpSingle.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.togglePhpSingle",
+        "title": "%stringdoctor.escape.togglePhpSingle.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.diacriticsToAscii",
+        "title": "%stringdoctor.escape.diacriticsToAscii.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.nonAsciiToUnicode",
+        "title": "%stringdoctor.escape.nonAsciiToUnicode.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.unicodeToString",
+        "title": "%stringdoctor.escape.unicodeToString.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.normalizeNFC",
+        "title": "%stringdoctor.escape.normalizeNFC.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.normalizeNFD",
+        "title": "%stringdoctor.escape.normalizeNFD.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.normalizeNFKC",
+        "title": "%stringdoctor.escape.normalizeNFKC.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.escape.normalizeNFKD",
+        "title": "%stringdoctor.escape.normalizeNFKD.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.encode.md5",
+        "title": "%stringdoctor.encode.md5.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.encode.sha1",
+        "title": "%stringdoctor.encode.sha1.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.encode.sha256",
+        "title": "%stringdoctor.encode.sha256.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.encode.sha512",
+        "title": "%stringdoctor.encode.sha512.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.encode.sha3256",
+        "title": "%stringdoctor.encode.sha3256.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.encode.sha3512",
+        "title": "%stringdoctor.encode.sha3512.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.encode.urlEncode",
+        "title": "%stringdoctor.encode.urlEncode.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.encode.urlDecode",
+        "title": "%stringdoctor.encode.urlDecode.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.encode.urlEncodeForm",
+        "title": "%stringdoctor.encode.urlEncodeForm.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.encode.urlDecodeForm",
+        "title": "%stringdoctor.encode.urlDecodeForm.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.encode.base64Encode",
+        "title": "%stringdoctor.encode.base64Encode.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.encode.base64EncodeUrlSafe",
+        "title": "%stringdoctor.encode.base64EncodeUrlSafe.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.encode.base64Decode",
+        "title": "%stringdoctor.encode.base64Decode.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.encode.hexEncode",
+        "title": "%stringdoctor.encode.hexEncode.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.encode.hexDecode",
+        "title": "%stringdoctor.encode.hexDecode.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.encode.timestamp",
+        "title": "%stringdoctor.encode.timestamp.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.numbers.increment",
+        "title": "%stringdoctor.numbers.increment.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.numbers.decrement",
+        "title": "%stringdoctor.numbers.decrement.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.numbers.incrementBy",
+        "title": "%stringdoctor.numbers.incrementBy.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.numbers.decrementBy",
+        "title": "%stringdoctor.numbers.decrementBy.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.numbers.duplicateIncrement",
+        "title": "%stringdoctor.numbers.duplicateIncrement.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.numbers.duplicateDecrement",
+        "title": "%stringdoctor.numbers.duplicateDecrement.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.numbers.createSequence",
+        "title": "%stringdoctor.numbers.createSequence.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.numbers.incrementDuplicates",
+        "title": "%stringdoctor.numbers.incrementDuplicates.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.sort.reverseLines",
+        "title": "%stringdoctor.sort.reverseLines.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.sort.shuffleLines",
+        "title": "%stringdoctor.sort.shuffleLines.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.sort.caseSensitiveAsc",
+        "title": "%stringdoctor.sort.caseSensitiveAsc.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.sort.caseSensitiveDesc",
+        "title": "%stringdoctor.sort.caseSensitiveDesc.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.sort.caseInsensitiveAsc",
+        "title": "%stringdoctor.sort.caseInsensitiveAsc.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.sort.caseInsensitiveDesc",
+        "title": "%stringdoctor.sort.caseInsensitiveDesc.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.sort.lengthAsc",
+        "title": "%stringdoctor.sort.lengthAsc.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.sort.lengthDesc",
+        "title": "%stringdoctor.sort.lengthDesc.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.sort.hexadecimal",
+        "title": "%stringdoctor.sort.hexadecimal.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.sort.bySubselection",
+        "title": "%stringdoctor.sort.bySubselection.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.sort.tokens",
+        "title": "%stringdoctor.sort.tokens.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.sort.hierarchical",
+        "title": "%stringdoctor.sort.hierarchical.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.sort.shuffleCharacters",
+        "title": "%stringdoctor.sort.shuffleCharacters.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.sort.json",
+        "title": "%stringdoctor.sort.json.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.align.carets",
+        "title": "%stringdoctor.align.carets.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.align.table",
+        "title": "%stringdoctor.align.table.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.align.textLeft",
+        "title": "%stringdoctor.align.textLeft.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.align.textCenter",
+        "title": "%stringdoctor.align.textCenter.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.align.textRight",
+        "title": "%stringdoctor.align.textRight.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.filter.grep",
+        "title": "%stringdoctor.filter.grep.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.filter.invertedGrep",
+        "title": "%stringdoctor.filter.invertedGrep.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.filter.groupByGrep",
+        "title": "%stringdoctor.filter.groupByGrep.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.filter.trim",
+        "title": "%stringdoctor.filter.trim.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.filter.trimTrailing",
+        "title": "%stringdoctor.filter.trimTrailing.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.filter.trimLeading",
+        "title": "%stringdoctor.filter.trimLeading.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.filter.collapseWhitespace",
+        "title": "%stringdoctor.filter.collapseWhitespace.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.filter.removeSpaces",
+        "title": "%stringdoctor.filter.removeSpaces.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.filter.removeNewlines",
+        "title": "%stringdoctor.filter.removeNewlines.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.filter.minifyJson",
+        "title": "%stringdoctor.filter.minifyJson.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.filter.removeDuplicates",
+        "title": "%stringdoctor.filter.removeDuplicates.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.filter.keepOnlyDuplicates",
+        "title": "%stringdoctor.filter.keepOnlyDuplicates.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.filter.removeDuplicatesBySubselection",
+        "title": "%stringdoctor.filter.removeDuplicatesBySubselection.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.filter.removeEmptyLines",
+        "title": "%stringdoctor.filter.removeEmptyLines.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.filter.removeConsecutiveEmptyLines",
+        "title": "%stringdoctor.filter.removeConsecutiveEmptyLines.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.filter.joinByDelimiter",
+        "title": "%stringdoctor.filter.joinByDelimiter.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.filter.splitByDelimiter",
+        "title": "%stringdoctor.filter.splitByDelimiter.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.filter.jsonYaml",
+        "title": "%stringdoctor.filter.jsonYaml.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.misc.reverseLetters",
+        "title": "%stringdoctor.misc.reverseLetters.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.misc.swapWords",
+        "title": "%stringdoctor.misc.swapWords.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.misc.swapCharacters",
+        "title": "%stringdoctor.misc.swapCharacters.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.misc.swapLines",
+        "title": "%stringdoctor.misc.swapLines.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.misc.swapTokens",
+        "title": "%stringdoctor.misc.swapTokens.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.misc.swapSelections",
+        "title": "%stringdoctor.misc.swapSelections.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.misc.cycleQuotes",
+        "title": "%stringdoctor.misc.cycleQuotes.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.misc.swapQuotes",
+        "title": "%stringdoctor.misc.swapQuotes.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.misc.straightenQuotes",
+        "title": "%stringdoctor.misc.straightenQuotes.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.misc.educateQuotes",
+        "title": "%stringdoctor.misc.educateQuotes.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.misc.switchPathSeparators",
+        "title": "%stringdoctor.misc.switchPathSeparators.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.misc.duplicateAndReplace",
+        "title": "%stringdoctor.misc.duplicateAndReplace.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.menu.open",
+        "title": "%stringdoctor.menu.open.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.menu.repeatLast",
+        "title": "%stringdoctor.menu.repeatLast.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.misc.selectAllOccurrences",
+        "title": "%stringdoctor.misc.selectAllOccurrences.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.misc.extendSelectionCamelHumps",
+        "title": "%stringdoctor.misc.extendSelectionCamelHumps.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.misc.shrinkSelectionCamelHumps",
+        "title": "%stringdoctor.misc.shrinkSelectionCamelHumps.title%",
+        "category": "%stringdoctor.category%"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "stringdoctor.submenu",
+        "label": "%stringdoctor.submenu.title%"
+      },
+      {
+        "id": "stringdoctor.submenu.case",
+        "label": "%stringdoctor.group.case%"
+      },
+      {
+        "id": "stringdoctor.submenu.escape",
+        "label": "%stringdoctor.group.escape%"
+      },
+      {
+        "id": "stringdoctor.submenu.encode",
+        "label": "%stringdoctor.group.encode%"
+      },
+      {
+        "id": "stringdoctor.submenu.numbers",
+        "label": "%stringdoctor.group.numbers%"
+      },
+      {
+        "id": "stringdoctor.submenu.sort",
+        "label": "%stringdoctor.group.sort%"
+      },
+      {
+        "id": "stringdoctor.submenu.align",
+        "label": "%stringdoctor.group.align%"
+      },
+      {
+        "id": "stringdoctor.submenu.filter",
+        "label": "%stringdoctor.group.filter%"
+      },
+      {
+        "id": "stringdoctor.submenu.misc",
+        "label": "%stringdoctor.group.misc%"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "stringdoctor.submenu",
+          "group": "9_stringdoctor",
+          "when": "config.stringdoctor.ui.contextMenu && editorTextFocus && !editorReadonly"
+        }
+      ],
+      "stringdoctor.submenu": [
+        {
+          "submenu": "stringdoctor.submenu.case",
+          "group": "1_groups@0"
+        },
+        {
+          "submenu": "stringdoctor.submenu.escape",
+          "group": "1_groups@1"
+        },
+        {
+          "submenu": "stringdoctor.submenu.encode",
+          "group": "1_groups@2"
+        },
+        {
+          "submenu": "stringdoctor.submenu.numbers",
+          "group": "1_groups@3"
+        },
+        {
+          "submenu": "stringdoctor.submenu.sort",
+          "group": "1_groups@4"
+        },
+        {
+          "submenu": "stringdoctor.submenu.align",
+          "group": "1_groups@5"
+        },
+        {
+          "submenu": "stringdoctor.submenu.filter",
+          "group": "1_groups@6"
+        },
+        {
+          "submenu": "stringdoctor.submenu.misc",
+          "group": "1_groups@7"
+        }
+      ],
+      "stringdoctor.submenu.case": [
+        {
+          "command": "stringdoctor.case.switch",
+          "group": "1_commands@0"
+        },
+        {
+          "command": "stringdoctor.case.toggleScreamingCamel",
+          "group": "1_commands@1"
+        },
+        {
+          "command": "stringdoctor.case.toggleSnakeCamel",
+          "group": "1_commands@2"
+        },
+        {
+          "command": "stringdoctor.case.toggleKebabSnake",
+          "group": "1_commands@3"
+        },
+        {
+          "command": "stringdoctor.case.toggleKebabCamel",
+          "group": "1_commands@4"
+        },
+        {
+          "command": "stringdoctor.case.toggleDotCamel",
+          "group": "1_commands@5"
+        },
+        {
+          "command": "stringdoctor.case.togglePascalCamel",
+          "group": "1_commands@6"
+        },
+        {
+          "command": "stringdoctor.case.toggleLowerWordsCamel",
+          "group": "1_commands@7"
+        },
+        {
+          "command": "stringdoctor.case.toggleFirstCapitalizedCamel",
+          "group": "1_commands@8"
+        },
+        {
+          "command": "stringdoctor.case.toggleCapitalizedWordsCamel",
+          "group": "1_commands@9"
+        },
+        {
+          "command": "stringdoctor.case.toCamel",
+          "group": "1_commands@10"
+        },
+        {
+          "command": "stringdoctor.case.toSnake",
+          "group": "1_commands@11"
+        },
+        {
+          "command": "stringdoctor.case.toKebab",
+          "group": "1_commands@12"
+        },
+        {
+          "command": "stringdoctor.case.toScreamingSnake",
+          "group": "1_commands@13"
+        },
+        {
+          "command": "stringdoctor.case.toCapitalizedSnake",
+          "group": "1_commands@14"
+        },
+        {
+          "command": "stringdoctor.case.capitalize",
+          "group": "1_commands@15"
+        },
+        {
+          "command": "stringdoctor.case.lower",
+          "group": "1_commands@16"
+        },
+        {
+          "command": "stringdoctor.case.upper",
+          "group": "1_commands@17"
+        },
+        {
+          "command": "stringdoctor.case.invert",
+          "group": "1_commands@18"
+        },
+        {
+          "command": "stringdoctor.case.title",
+          "group": "1_commands@19"
+        }
+      ],
+      "stringdoctor.submenu.escape": [
+        {
+          "command": "stringdoctor.escape.java",
+          "group": "1_commands@0"
+        },
+        {
+          "command": "stringdoctor.escape.unescapeJava",
+          "group": "1_commands@1"
+        },
+        {
+          "command": "stringdoctor.escape.toggleJava",
+          "group": "1_commands@2"
+        },
+        {
+          "command": "stringdoctor.escape.javascript",
+          "group": "1_commands@3"
+        },
+        {
+          "command": "stringdoctor.escape.unescapeJavascript",
+          "group": "1_commands@4"
+        },
+        {
+          "command": "stringdoctor.escape.toggleJavascript",
+          "group": "1_commands@5"
+        },
+        {
+          "command": "stringdoctor.escape.csharp",
+          "group": "1_commands@6"
+        },
+        {
+          "command": "stringdoctor.escape.unescapeCsharp",
+          "group": "1_commands@7"
+        },
+        {
+          "command": "stringdoctor.escape.toggleCsharp",
+          "group": "1_commands@8"
+        },
+        {
+          "command": "stringdoctor.escape.csharpVerbatim",
+          "group": "1_commands@9"
+        },
+        {
+          "command": "stringdoctor.escape.unescapeCsharpVerbatim",
+          "group": "1_commands@10"
+        },
+        {
+          "command": "stringdoctor.escape.toggleCsharpVerbatim",
+          "group": "1_commands@11"
+        },
+        {
+          "command": "stringdoctor.escape.csharpInterpolated",
+          "group": "1_commands@12"
+        },
+        {
+          "command": "stringdoctor.escape.unescapeCsharpInterpolated",
+          "group": "1_commands@13"
+        },
+        {
+          "command": "stringdoctor.escape.toggleCsharpInterpolated",
+          "group": "1_commands@14"
+        },
+        {
+          "command": "stringdoctor.escape.html",
+          "group": "1_commands@15"
+        },
+        {
+          "command": "stringdoctor.escape.unescapeHtml",
+          "group": "1_commands@16"
+        },
+        {
+          "command": "stringdoctor.escape.toggleHtml",
+          "group": "1_commands@17"
+        },
+        {
+          "command": "stringdoctor.escape.json",
+          "group": "1_commands@18"
+        },
+        {
+          "command": "stringdoctor.escape.unescapeJson",
+          "group": "1_commands@19"
+        },
+        {
+          "command": "stringdoctor.escape.toggleJson",
+          "group": "1_commands@20"
+        },
+        {
+          "command": "stringdoctor.escape.xml",
+          "group": "1_commands@21"
+        },
+        {
+          "command": "stringdoctor.escape.unescapeXml",
+          "group": "1_commands@22"
+        },
+        {
+          "command": "stringdoctor.escape.toggleXml",
+          "group": "1_commands@23"
+        },
+        {
+          "command": "stringdoctor.escape.sql",
+          "group": "1_commands@24"
+        },
+        {
+          "command": "stringdoctor.escape.unescapeSql",
+          "group": "1_commands@25"
+        },
+        {
+          "command": "stringdoctor.escape.toggleSql",
+          "group": "1_commands@26"
+        },
+        {
+          "command": "stringdoctor.escape.sqlLike",
+          "group": "1_commands@27"
+        },
+        {
+          "command": "stringdoctor.escape.unescapeSqlLike",
+          "group": "1_commands@28"
+        },
+        {
+          "command": "stringdoctor.escape.toggleSqlLike",
+          "group": "1_commands@29"
+        },
+        {
+          "command": "stringdoctor.escape.phpDouble",
+          "group": "1_commands@30"
+        },
+        {
+          "command": "stringdoctor.escape.unescapePhpDouble",
+          "group": "1_commands@31"
+        },
+        {
+          "command": "stringdoctor.escape.togglePhpDouble",
+          "group": "1_commands@32"
+        },
+        {
+          "command": "stringdoctor.escape.phpSingle",
+          "group": "1_commands@33"
+        },
+        {
+          "command": "stringdoctor.escape.unescapePhpSingle",
+          "group": "1_commands@34"
+        },
+        {
+          "command": "stringdoctor.escape.togglePhpSingle",
+          "group": "1_commands@35"
+        },
+        {
+          "command": "stringdoctor.escape.diacriticsToAscii",
+          "group": "1_commands@36"
+        },
+        {
+          "command": "stringdoctor.escape.nonAsciiToUnicode",
+          "group": "1_commands@37"
+        },
+        {
+          "command": "stringdoctor.escape.unicodeToString",
+          "group": "1_commands@38"
+        },
+        {
+          "command": "stringdoctor.escape.normalizeNFC",
+          "group": "1_commands@39"
+        },
+        {
+          "command": "stringdoctor.escape.normalizeNFD",
+          "group": "1_commands@40"
+        },
+        {
+          "command": "stringdoctor.escape.normalizeNFKC",
+          "group": "1_commands@41"
+        },
+        {
+          "command": "stringdoctor.escape.normalizeNFKD",
+          "group": "1_commands@42"
+        }
+      ],
+      "stringdoctor.submenu.encode": [
+        {
+          "command": "stringdoctor.encode.md5",
+          "group": "1_commands@0"
+        },
+        {
+          "command": "stringdoctor.encode.sha1",
+          "group": "1_commands@1"
+        },
+        {
+          "command": "stringdoctor.encode.sha256",
+          "group": "1_commands@2"
+        },
+        {
+          "command": "stringdoctor.encode.sha512",
+          "group": "1_commands@3"
+        },
+        {
+          "command": "stringdoctor.encode.sha3256",
+          "group": "1_commands@4"
+        },
+        {
+          "command": "stringdoctor.encode.sha3512",
+          "group": "1_commands@5"
+        },
+        {
+          "command": "stringdoctor.encode.urlEncode",
+          "group": "1_commands@6"
+        },
+        {
+          "command": "stringdoctor.encode.urlDecode",
+          "group": "1_commands@7"
+        },
+        {
+          "command": "stringdoctor.encode.urlEncodeForm",
+          "group": "1_commands@8"
+        },
+        {
+          "command": "stringdoctor.encode.urlDecodeForm",
+          "group": "1_commands@9"
+        },
+        {
+          "command": "stringdoctor.encode.base64Encode",
+          "group": "1_commands@10"
+        },
+        {
+          "command": "stringdoctor.encode.base64EncodeUrlSafe",
+          "group": "1_commands@11"
+        },
+        {
+          "command": "stringdoctor.encode.base64Decode",
+          "group": "1_commands@12"
+        },
+        {
+          "command": "stringdoctor.encode.hexEncode",
+          "group": "1_commands@13"
+        },
+        {
+          "command": "stringdoctor.encode.hexDecode",
+          "group": "1_commands@14"
+        },
+        {
+          "command": "stringdoctor.encode.timestamp",
+          "group": "1_commands@15"
+        }
+      ],
+      "stringdoctor.submenu.numbers": [
+        {
+          "command": "stringdoctor.numbers.increment",
+          "group": "1_commands@0"
+        },
+        {
+          "command": "stringdoctor.numbers.decrement",
+          "group": "1_commands@1"
+        },
+        {
+          "command": "stringdoctor.numbers.incrementBy",
+          "group": "1_commands@2"
+        },
+        {
+          "command": "stringdoctor.numbers.decrementBy",
+          "group": "1_commands@3"
+        },
+        {
+          "command": "stringdoctor.numbers.duplicateIncrement",
+          "group": "1_commands@4"
+        },
+        {
+          "command": "stringdoctor.numbers.duplicateDecrement",
+          "group": "1_commands@5"
+        },
+        {
+          "command": "stringdoctor.numbers.createSequence",
+          "group": "1_commands@6"
+        },
+        {
+          "command": "stringdoctor.numbers.incrementDuplicates",
+          "group": "1_commands@7"
+        }
+      ],
+      "stringdoctor.submenu.sort": [
+        {
+          "command": "stringdoctor.sort.reverseLines",
+          "group": "1_commands@0"
+        },
+        {
+          "command": "stringdoctor.sort.shuffleLines",
+          "group": "1_commands@1"
+        },
+        {
+          "command": "stringdoctor.sort.caseSensitiveAsc",
+          "group": "1_commands@2"
+        },
+        {
+          "command": "stringdoctor.sort.caseSensitiveDesc",
+          "group": "1_commands@3"
+        },
+        {
+          "command": "stringdoctor.sort.caseInsensitiveAsc",
+          "group": "1_commands@4"
+        },
+        {
+          "command": "stringdoctor.sort.caseInsensitiveDesc",
+          "group": "1_commands@5"
+        },
+        {
+          "command": "stringdoctor.sort.lengthAsc",
+          "group": "1_commands@6"
+        },
+        {
+          "command": "stringdoctor.sort.lengthDesc",
+          "group": "1_commands@7"
+        },
+        {
+          "command": "stringdoctor.sort.hexadecimal",
+          "group": "1_commands@8"
+        },
+        {
+          "command": "stringdoctor.sort.bySubselection",
+          "group": "1_commands@9"
+        },
+        {
+          "command": "stringdoctor.sort.tokens",
+          "group": "1_commands@10"
+        },
+        {
+          "command": "stringdoctor.sort.hierarchical",
+          "group": "1_commands@11"
+        },
+        {
+          "command": "stringdoctor.sort.shuffleCharacters",
+          "group": "1_commands@12"
+        },
+        {
+          "command": "stringdoctor.sort.json",
+          "group": "1_commands@13"
+        }
+      ],
+      "stringdoctor.submenu.align": [
+        {
+          "command": "stringdoctor.align.carets",
+          "group": "1_commands@0"
+        },
+        {
+          "command": "stringdoctor.align.table",
+          "group": "1_commands@1"
+        },
+        {
+          "command": "stringdoctor.align.textLeft",
+          "group": "1_commands@2"
+        },
+        {
+          "command": "stringdoctor.align.textCenter",
+          "group": "1_commands@3"
+        },
+        {
+          "command": "stringdoctor.align.textRight",
+          "group": "1_commands@4"
+        }
+      ],
+      "stringdoctor.submenu.filter": [
+        {
+          "command": "stringdoctor.filter.grep",
+          "group": "1_commands@0"
+        },
+        {
+          "command": "stringdoctor.filter.invertedGrep",
+          "group": "1_commands@1"
+        },
+        {
+          "command": "stringdoctor.filter.groupByGrep",
+          "group": "1_commands@2"
+        },
+        {
+          "command": "stringdoctor.filter.trim",
+          "group": "1_commands@3"
+        },
+        {
+          "command": "stringdoctor.filter.trimTrailing",
+          "group": "1_commands@4"
+        },
+        {
+          "command": "stringdoctor.filter.trimLeading",
+          "group": "1_commands@5"
+        },
+        {
+          "command": "stringdoctor.filter.collapseWhitespace",
+          "group": "1_commands@6"
+        },
+        {
+          "command": "stringdoctor.filter.removeSpaces",
+          "group": "1_commands@7"
+        },
+        {
+          "command": "stringdoctor.filter.removeNewlines",
+          "group": "1_commands@8"
+        },
+        {
+          "command": "stringdoctor.filter.minifyJson",
+          "group": "1_commands@9"
+        },
+        {
+          "command": "stringdoctor.filter.removeDuplicates",
+          "group": "1_commands@10"
+        },
+        {
+          "command": "stringdoctor.filter.keepOnlyDuplicates",
+          "group": "1_commands@11"
+        },
+        {
+          "command": "stringdoctor.filter.removeDuplicatesBySubselection",
+          "group": "1_commands@12"
+        },
+        {
+          "command": "stringdoctor.filter.removeEmptyLines",
+          "group": "1_commands@13"
+        },
+        {
+          "command": "stringdoctor.filter.removeConsecutiveEmptyLines",
+          "group": "1_commands@14"
+        },
+        {
+          "command": "stringdoctor.filter.joinByDelimiter",
+          "group": "1_commands@15"
+        },
+        {
+          "command": "stringdoctor.filter.splitByDelimiter",
+          "group": "1_commands@16"
+        },
+        {
+          "command": "stringdoctor.filter.jsonYaml",
+          "group": "1_commands@17"
+        }
+      ],
+      "stringdoctor.submenu.misc": [
+        {
+          "command": "stringdoctor.misc.reverseLetters",
+          "group": "1_commands@0"
+        },
+        {
+          "command": "stringdoctor.misc.swapWords",
+          "group": "1_commands@1"
+        },
+        {
+          "command": "stringdoctor.misc.swapCharacters",
+          "group": "1_commands@2"
+        },
+        {
+          "command": "stringdoctor.misc.swapLines",
+          "group": "1_commands@3"
+        },
+        {
+          "command": "stringdoctor.misc.swapTokens",
+          "group": "1_commands@4"
+        },
+        {
+          "command": "stringdoctor.misc.swapSelections",
+          "group": "1_commands@5"
+        },
+        {
+          "command": "stringdoctor.misc.cycleQuotes",
+          "group": "1_commands@6"
+        },
+        {
+          "command": "stringdoctor.misc.swapQuotes",
+          "group": "1_commands@7"
+        },
+        {
+          "command": "stringdoctor.misc.straightenQuotes",
+          "group": "1_commands@8"
+        },
+        {
+          "command": "stringdoctor.misc.educateQuotes",
+          "group": "1_commands@9"
+        },
+        {
+          "command": "stringdoctor.misc.switchPathSeparators",
+          "group": "1_commands@10"
+        },
+        {
+          "command": "stringdoctor.misc.duplicateAndReplace",
+          "group": "1_commands@11"
+        },
+        {
+          "command": "stringdoctor.misc.selectAllOccurrences",
+          "group": "1_commands@12"
+        },
+        {
+          "command": "stringdoctor.misc.extendSelectionCamelHumps",
+          "group": "1_commands@13"
+        },
+        {
+          "command": "stringdoctor.misc.shrinkSelectionCamelHumps",
+          "group": "1_commands@14"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "stringdoctor.menu.open",
+        "key": "alt+m",
+        "when": "editorTextFocus && !editorReadonly"
+      },
+      {
+        "command": "stringdoctor.menu.repeatLast",
+        "key": "alt+shift+m",
+        "when": "editorTextFocus && !editorReadonly"
+      }
+    ],
+    "configuration": {
+      "title": "StringDoctor",
+      "properties": {
+        "stringdoctor.case.cycle": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "camelCase",
+            "kebab-case",
+            "KEBAB-UPPERCASE",
+            "snake_case",
+            "SCREAMING_SNAKE_CASE",
+            "dot.case",
+            "words lowercase",
+            "First word capitalized",
+            "Words Capitalized",
+            "PascalCase"
+          ],
+          "markdownDescription": "%stringdoctor.config.case.cycle.description%"
+        },
+        "stringdoctor.case.customActions": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "cycle"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "cycle": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "markdownDescription": "%stringdoctor.config.case.customActions.description%"
+        },
+        "stringdoctor.case.acronyms": {
+          "type": "string",
+          "enum": [
+            "preserve",
+            "normalize"
+          ],
+          "default": "preserve",
+          "markdownDescription": "%stringdoctor.config.case.acronyms.description%"
+        },
+        "stringdoctor.sort.mode": {
+          "type": "string",
+          "enum": [
+            "natural",
+            "collator",
+            "binary"
+          ],
+          "default": "natural",
+          "markdownDescription": "%stringdoctor.config.sort.mode.description%"
+        },
+        "stringdoctor.sort.locale": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%stringdoctor.config.sort.locale.description%"
+        },
+        "stringdoctor.sort.numeric": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%stringdoctor.config.sort.numeric.description%"
+        },
+        "stringdoctor.increment.step": {
+          "type": "integer",
+          "default": 1,
+          "markdownDescription": "%stringdoctor.config.increment.step.description%"
+        },
+        "stringdoctor.increment.decimals": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%stringdoctor.config.increment.decimals.description%"
+        },
+        "stringdoctor.timestamp.unit": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "seconds",
+            "milliseconds"
+          ],
+          "default": "auto",
+          "markdownDescription": "%stringdoctor.config.timestamp.unit.description%"
+        },
+        "stringdoctor.encode.base64UrlSafe": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "%stringdoctor.config.encode.base64UrlSafe.description%"
+        },
+        "stringdoctor.grep.historySize": {
+          "type": "integer",
+          "default": 20,
+          "minimum": 0,
+          "markdownDescription": "%stringdoctor.config.grep.historySize.description%"
+        },
+        "stringdoctor.emptySelection.behavior": {
+          "type": "string",
+          "enum": [
+            "word",
+            "line",
+            "none"
+          ],
+          "default": "word",
+          "markdownDescription": "%stringdoctor.config.emptySelection.behavior.description%"
+        },
+        "stringdoctor.ui.contextMenu": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%stringdoctor.config.ui.contextMenu.description%"
+        },
+        "stringdoctor.ui.statusBar": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "%stringdoctor.config.ui.statusBar.description%"
+        }
+      }
+    }
   }
 }
