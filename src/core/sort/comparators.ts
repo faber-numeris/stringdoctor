@@ -2,8 +2,14 @@
 // Example: createComparator({mode:'natural',...})('file2','file10') < 0; 'binary' compares UTF-16 code units.
 // Edge cases: an empty or invalid locale falls back to the runtime default instead of throwing.
 import type { Settings } from '../settings';
+import { asciiNaturalKey } from './naturalKey';
 
-export type Comparator = (left: string, right: string) => number;
+export interface Comparator {
+  (left: string, right: string): number;
+  readonly naturalKey?: (text: string) => string | undefined;
+  readonly direction?: 1 | -1;
+}
+
 export type ComparatorSettings = Pick<Settings, 'sortMode' | 'sortLocale' | 'sortNumeric'>;
 
 const collatorCache = new Map<string, Intl.Collator>();
@@ -34,9 +40,16 @@ export function createComparator(settings: ComparatorSettings): Comparator {
   if (settings.sortMode === 'binary') return compareBinary;
   const numeric = settings.sortMode === 'natural' || settings.sortNumeric;
   const collator = collatorFor(settings.sortLocale, numeric);
-  return (left, right) => collator.compare(left, right);
+  const compare: Comparator = (left, right) => collator.compare(left, right);
+  if (numeric && settings.sortLocale === '') {
+    return Object.assign(compare, { naturalKey: asciiNaturalKey, direction: 1 as const });
+  }
+  return compare;
 }
 
 export function reverseComparator(comparator: Comparator): Comparator {
-  return (left, right) => comparator(right, left);
+  const reversed: Comparator = (left, right) => comparator(right, left);
+  if (comparator.naturalKey === undefined) return reversed;
+  const direction = comparator.direction === -1 ? (1 as const) : (-1 as const);
+  return Object.assign(reversed, { naturalKey: comparator.naturalKey, direction });
 }

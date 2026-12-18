@@ -26,7 +26,10 @@
     "test": "vitest run",
     "deps": "depcruise src --config .dependency-cruiser.cjs",
     "gen": "tsx scripts/gen.ts",
-    "gen:check": "tsx scripts/gen.ts --check"
+    "gen:check": "tsx scripts/gen.ts --check",
+    "build": "tsx scripts/build.ts",
+    "bench": "vitest bench",
+    "perf": "tsx scripts/checkPerf.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -2,6 +2,7 @@ import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { SORT_COMMANDS } from '../../src/core/sort/commands';
 import { createComparator } from '../../src/core/sort/comparators';
+import { sortPlain } from '../../src/core/sort/lineSorts';
 import { sortBy } from '../../src/core/sort/sortBy';
 import { sortHierarchically } from '../../src/core/sort/hierarchical';
 import type { Settings } from '../../src/core/settings';
@@ -117,6 +118,30 @@ describe('sort properties', () => {
         if (previous && current && previous.value.length === current.value.length) {
           expect(previous.index).toBeLessThan(current.index);
         }
+      }
+    }));
+  });
+
+  it('falls back to Intl.Collator for non-ASCII, unmapped symbols and huge digit runs', () => {
+    expect(run('sort.caseSensitiveAsc', ['café\ncafe\na'])).toEqual(['a\ncafe\ncafé']);
+    expect(run('sort.caseInsensitiveAsc', ['É\ne'])).toEqual(['e\nÉ']);
+    expect(run('sort.caseInsensitiveDesc', ['É\ne'])).toEqual(['É\ne']);
+    expect(run('sort.caseSensitiveAsc', ['a@10\na@2'])).toEqual(['a@2\na@10']);
+    const huge = '1'.repeat(10_005);
+    expect(run('sort.caseSensitiveAsc', [`${huge}\n2`])).toEqual([`2\n${huge}`]);
+    expect(run('sort.caseSensitiveDesc', ['file2\nfile10\nfile2'])).toEqual(['file10\nfile2\nfile2']);
+    expect(run('sort.caseSensitiveAsc', ['00\n0\n007\n7\n2'])).toEqual(['00\n0\n2\n007\n7']);
+  });
+
+  it('fast ASCII natural sort agrees with Intl.Collator order', () => {
+    const tokenArb = fc.stringMatching(/^[a-zA-Z0-9_.\-/ ]{0,12}$/);
+    const collator = new Intl.Collator(undefined, { numeric: true });
+    const natural = createComparator({ sortMode: 'natural', sortLocale: '', sortNumeric: true });
+    checkProperty(fc.property(fc.array(tokenArb, { maxLength: 20 }), (lines) => {
+      const actual = sortPlain(lines, natural);
+      expect(actual).toHaveLength(lines.length);
+      for (let i = 1; i < actual.length; i += 1) {
+        expect(collator.compare(actual[i - 1] ?? '', actual[i] ?? '')).toBeLessThanOrEqual(0);
       }
     }));
   });

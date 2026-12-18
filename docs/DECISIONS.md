@@ -35,3 +35,7 @@ Cells are padded then joined by `separator + " "` (or a single space for space/t
 
 ## 012 "Keep only duplicate lines" keeps every occurrence
 Lines appearing at least twice are all kept, in original order.
+
+## 013 Desktop CJS shim + ESM lazy chunks
+Context: VS Code loads the extension `main` via CommonJS `require()`, while dynamic `import()` splitting in esbuild requires `format: 'esm'`. Decision: emit a 3-line CJS wrapper at `dist/extension.js` that calls `import('./node/extension.mjs')`, and bundle desktop into `dist/node/` with `splitting: true`. Consequence: activation loads only ~12.6 KB, and `yaml`, `@noble/hashes`, prompts, Quick Pick and each command group stay true lazy chunks on disk.
+
