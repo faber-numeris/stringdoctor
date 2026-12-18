@@ -200,6 +200,7 @@ All other commands are unbound by default and fully bindable in VS Code Keyboard
 | Educate quotes | `stringdoctor.misc.educateQuotes` | each selection |
 | Switch path separators | `stringdoctor.misc.switchPathSeparators` | each selection |
 | Duplicate line/selection and replace | `stringdoctor.misc.duplicateAndReplace` | whole lines |
+| Wrap with prefix / suffix | `stringdoctor.misc.wrap` | each selection |
 | Select all occurrences for all carets | `stringdoctor.misc.selectAllOccurrences` | editor |
 | Extend selection (CamelHumps) | `stringdoctor.misc.extendSelectionCamelHumps` | editor |
 | Shrink selection (CamelHumps) | `stringdoctor.misc.shrinkSelectionCamelHumps` | editor |

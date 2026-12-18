@@ -8,6 +8,8 @@ import * as swap from './swap';
 const DELIMITER_INPUT: InputSpec = { name: 'delimiter', prompt: 'Token delimiter', kind: 'text', defaultValue: ',' };
 const FIND_INPUT: InputSpec = { name: 'find', prompt: 'Text to replace in the copy', kind: 'text' };
 const REPLACE_INPUT: InputSpec = { name: 'replace', prompt: 'Replacement', kind: 'text' };
+const PREFIX_INPUT: InputSpec = { name: 'prefix', prompt: 'Prefix', kind: 'text', defaultValue: '' };
+const SUFFIX_INPUT: InputSpec = { name: 'suffix', prompt: 'Suffix', kind: 'text', defaultValue: '' };
 
 function switchPathSeparators(text: string): string {
   return text.includes('\\') ? text.replaceAll('\\', '/') : text.replaceAll('/', '\\');
@@ -22,6 +24,12 @@ const duplicateReplaceRun: CommandRun = perTextPure((text, context) => {
 });
 
 const swapSelectionsRun: CommandRun = (input) => succeedAll(swap.rotateTexts(input));
+
+const wrapRun: CommandRun = perTextPure((text, context) => {
+  const prefix = context.args['prefix'] ?? '';
+  const suffix = context.args['suffix'] ?? '';
+  return `${prefix}${text}${suffix}`;
+});
 
 type Spec = Omit<Command, 'group'>;
 
@@ -42,4 +50,5 @@ export const MISC_COMMANDS: readonly Command[] = [
   define({ id: 'educateQuotes', title: 'Educate quotes', scope: 'selection', run: perTextPure(educateQuotes) }),
   define({ id: 'switchPathSeparators', title: 'Switch path separators', scope: 'selection', run: perTextPure(switchPathSeparators) }),
   define({ id: 'duplicateAndReplace', title: 'Duplicate line/selection and replace', scope: 'line', inputs: [FIND_INPUT, REPLACE_INPUT], run: duplicateReplaceRun }),
+  define({ id: 'wrap', title: 'Wrap with prefix / suffix', scope: 'selection', inputs: [PREFIX_INPUT, SUFFIX_INPUT], run: wrapRun }),
 ];

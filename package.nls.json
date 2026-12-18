@@ -147,6 +147,7 @@
   "stringdoctor.misc.educateQuotes.title": "Educate quotes",
   "stringdoctor.misc.switchPathSeparators.title": "Switch path separators",
   "stringdoctor.misc.duplicateAndReplace.title": "Duplicate line/selection and replace",
+  "stringdoctor.misc.wrap.title": "Wrap with prefix / suffix",
   "stringdoctor.menu.open.title": "Open Menu",
   "stringdoctor.menu.repeatLast.title": "Repeat last action",
   "stringdoctor.misc.selectAllOccurrences.title": "Select all occurrences for all carets",

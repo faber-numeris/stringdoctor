@@ -753,6 +753,11 @@
         "category": "%stringdoctor.category%"
       },
       {
+        "command": "stringdoctor.misc.wrap",
+        "title": "%stringdoctor.misc.wrap.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
         "command": "stringdoctor.menu.open",
         "title": "%stringdoctor.menu.open.title%",
         "category": "%stringdoctor.category%"
@@ -1426,16 +1431,20 @@
           "group": "1_commands@11"
         },
         {
-          "command": "stringdoctor.misc.selectAllOccurrences",
+          "command": "stringdoctor.misc.wrap",
           "group": "1_commands@12"
         },
         {
-          "command": "stringdoctor.misc.extendSelectionCamelHumps",
+          "command": "stringdoctor.misc.selectAllOccurrences",
           "group": "1_commands@13"
         },
         {
-          "command": "stringdoctor.misc.shrinkSelectionCamelHumps",
+          "command": "stringdoctor.misc.extendSelectionCamelHumps",
           "group": "1_commands@14"
+        },
+        {
+          "command": "stringdoctor.misc.shrinkSelectionCamelHumps",
+          "group": "1_commands@15"
         }
       ]
     },

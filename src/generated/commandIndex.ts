@@ -140,6 +140,7 @@ export const COMMAND_INDEX: readonly IndexedCommand[] = [
   {"id":"misc.educateQuotes","title":"Educate quotes","group":"misc","module":"misc","scope":"selection","hasInputs":false},
   {"id":"misc.switchPathSeparators","title":"Switch path separators","group":"misc","module":"misc","scope":"selection","hasInputs":false},
   {"id":"misc.duplicateAndReplace","title":"Duplicate line/selection and replace","group":"misc","module":"misc","scope":"line","hasInputs":true},
+  {"id":"misc.wrap","title":"Wrap with prefix / suffix","group":"misc","module":"misc","scope":"selection","hasInputs":true},
   {"id":"menu.open","title":"Open Menu","group":"menu","module":"adapter","scope":"adapter","hasInputs":false},
   {"id":"menu.repeatLast","title":"Repeat last action","group":"menu","module":"adapter","scope":"adapter","hasInputs":false},
   {"id":"misc.selectAllOccurrences","title":"Select all occurrences for all carets","group":"misc","module":"adapter","scope":"adapter","hasInputs":false},

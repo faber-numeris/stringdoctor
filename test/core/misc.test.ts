@@ -40,6 +40,11 @@ describe('misc commands', () => {
     expect(run('misc.duplicateAndReplace', ['id: foo'], { find: 'foo', replace: 'bar' })).toEqual(['id: foo\nid: bar']);
     expect(run('misc.duplicateAndReplace', ['x'], {})).toEqual(['x\nx']);
   });
+
+  it('wraps text with prefix and suffix', () => {
+    expect(run('misc.wrap', ['a, b'], { prefix: '(', suffix: ')' })).toEqual(['(a, b)']);
+    expect(run('misc.wrap', ['a'], {})).toEqual(['a']);
+  });
 });
 
 describe('quotes', () => {
