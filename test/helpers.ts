@@ -1,3 +1,4 @@
+import * as fc from 'fast-check';
 import type { Command, RunContext } from '../src/core/command';
 import { DEFAULT_SETTINGS, type Settings } from '../src/core/settings';
 import { createSeededRandom } from '../src/core/services/seededRandom';
@@ -25,4 +26,9 @@ export function createRunner(commands: readonly Command[], context = makeContext
     if (command === undefined) throw new Error(`unknown command ${id}`);
     return command.run(input, context).map((outcome) => (outcome.ok ? outcome.value : `ERR:${outcome.error}`));
   };
+}
+
+/** Runs a synchronous fast-check property (assert's return type is a union with Promise). */
+export function checkProperty(property: Parameters<typeof fc.assert>[0]): void {
+  void fc.assert(property);
 }
