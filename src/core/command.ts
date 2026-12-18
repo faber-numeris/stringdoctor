@@ -9,9 +9,21 @@ import type { Settings } from './settings';
  *  document: line-oriented, whole document when nothing is selected. multi: gathers all selections.
  *  subselection: input is the full line of each selection and `context.keys` marks the selected part;
  *  an empty output for a non-empty line means "delete that line". */
-export type CommandScope = 'selection' | 'quoted' | 'line' | 'document' | 'multi' | 'subselection';
+export type CommandScope = 'selection' | 'quoted' | 'line' | 'document' | 'multi' | 'subselection' | 'cursor';
 
-type CommandGroup = 'case' | 'escape' | 'encode' | 'numbers' | 'sort' | 'align' | 'filter' | 'misc';
+type CommandGroup =
+  | 'case'
+  | 'escape'
+  | 'encode'
+  | 'numbers'
+  | 'sort'
+  | 'align'
+  | 'filter'
+  | 'misc'
+  | 'convert'
+  | 'generate'
+  | 'list'
+  | 'util';
 
 type InputKind = 'text' | 'number' | 'pattern';
 
@@ -36,6 +48,8 @@ export interface RunContext {
   readonly args: Readonly<Record<string, string>>;
   /** Only for 'subselection' commands: one key range per input line. */
   readonly keys?: readonly KeyRange[];
+  /** Editor languageId (e.g. 'typescript', 'go', 'sql', 'python') when invoked from an editor. */
+  readonly languageId?: string;
 }
 
 export type Outcome = Result<string>;

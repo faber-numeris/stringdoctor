@@ -51,9 +51,15 @@ function buildContext(request: CoreRunRequest, targets: readonly Target[], args:
   const tabSize = typeof rawTabSize === 'number' && rawTabSize > 0 ? rawTabSize : DEFAULT_TAB_SIZE;
   const services = { hash: request.hashProvider, random: request.runtime.random, now: request.runtime.now };
   const keys = request.command.scope === 'subselection' ? keysForTargets(targets) : undefined;
-  return keys === undefined
-    ? { settings: request.settings.core, services, tabSize, args }
-    : { settings: request.settings.core, services, tabSize, args, keys };
+  const languageId = request.editor.document.languageId;
+  return {
+    settings: request.settings.core,
+    services,
+    tabSize,
+    args,
+    ...(languageId ? { languageId } : {}),
+    ...(keys === undefined ? {} : { keys }),
+  };
 }
 
 function shouldPreview(request: CoreRunRequest): boolean {

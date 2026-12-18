@@ -109,5 +109,7 @@ export function resolveTargets(selections: readonly Range[], source: LineSource,
       return documentTargets(selections, source);
     case 'subselection':
       return subselectionTargets(selections, source);
+    case 'cursor':
+      return selections.map((selection) => lineTarget(source, selection, 'selection'));
   }
 }

@@ -86,6 +86,14 @@ describe('target resolution', () => {
       ['delta', { start: 1, end: 5 }],
     ]);
   });
+
+  it('keeps every caret or selection individually for cursor scope', () => {
+    const found = resolveTargets([sel([0, 2]), sel([1, 2], [1, 7])], source, {
+      scope: 'cursor',
+      emptySelection: 'word',
+    });
+    expect(found.map((target) => target.text)).toEqual(['', 'gamma']);
+  });
 });
 
 describe('edit planning', () => {

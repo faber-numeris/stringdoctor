@@ -28,7 +28,7 @@ Context: sort/dedupe/align by *part* of a line need the lines plus key columns. 
 Context: JSON sort/minify must not corrupt numbers beyond 2^53 or rewrite escapes. Decision: small hand-written parser/printer (`core/json`) keeping raw number/string text. Consequence: ~150 lines of code, exact round trips, precise line/column errors.
 
 ## 010 Dependencies
-- `yaml`: JSON<->YAML (spec-mandated). `@noble/hashes`: hashes on web (spec-mandated). Both load lazily.
+- `yaml`: JSON<->YAML (spec-mandated). `@noble/hashes`: hashes on web (spec-mandated). `smol-toml`: JSON<->TOML in Phase 3 extras (spec-mandated). All load lazily.
 
 ## 011 Table output format
 Cells are padded then joined by `separator + " "` (or a single space for space/tab separators); rows shorter than the widest keep only their own cells.
