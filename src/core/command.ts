@@ -6,8 +6,10 @@ import type { Services } from './services/services';
 import type { Settings } from './settings';
 
 /** selection: per target, word fallback. line: per target, whole lines.
- *  document: line-oriented, whole document when nothing is selected. multi: gathers all selections. */
-export type CommandScope = 'selection' | 'line' | 'document' | 'multi';
+ *  document: line-oriented, whole document when nothing is selected. multi: gathers all selections.
+ *  subselection: input is the full line of each selection and `context.keys` marks the selected part;
+ *  an empty output for a non-empty line means "delete that line". */
+export type CommandScope = 'selection' | 'line' | 'document' | 'multi' | 'subselection';
 
 export type CommandGroup = 'case' | 'escape' | 'encode' | 'numbers' | 'sort' | 'align' | 'filter' | 'misc';
 
@@ -20,12 +22,20 @@ export interface InputSpec {
   readonly defaultValue?: string;
 }
 
+/** Column range (UTF-16 offsets inside a line) of a selected substring used as a key. */
+export interface KeyRange {
+  readonly start: number;
+  readonly end: number;
+}
+
 export interface RunContext {
   readonly settings: Settings;
   readonly services: Services;
   readonly tabSize: number;
   /** Values for the command's declared inputs (prompted, or fixed by a recipe step). */
   readonly args: Readonly<Record<string, string>>;
+  /** Only for 'subselection' commands: one key range per input line. */
+  readonly keys?: readonly KeyRange[];
 }
 
 export type Outcome = Result<string>;
