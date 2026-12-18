@@ -49,6 +49,9 @@ All other commands are unbound by default and fully bindable in VS Code Keyboard
 | UPPER CASE | `stringdoctor.case.upper` | each selection |
 | Invert case | `stringdoctor.case.invert` | each selection |
 | Title Case | `stringdoctor.case.title` | each selection |
+| Switch case and rename symbol | `stringdoctor.case.switchAndRename` | editor |
+| Replace preserving case | `stringdoctor.case.replacePreservingCase` | editor |
+| Replace preserving case (preview) | `stringdoctor.case.replacePreservingCasePreview` | editor |
 
 ### Escape / Unescape
 
@@ -183,6 +186,7 @@ All other commands are unbound by default and fully bindable in VS Code Keyboard
 | Join lines by delimiter | `stringdoctor.filter.joinByDelimiter` | lines or whole document |
 | Split by delimiter into lines | `stringdoctor.filter.splitByDelimiter` | each selection |
 | JSON <-> YAML | `stringdoctor.filter.jsonYaml` | lines or whole document |
+| Grep (preview) | `stringdoctor.filter.grepPreview` | editor |
 
 ### Other
 
@@ -205,6 +209,26 @@ All other commands are unbound by default and fully bindable in VS Code Keyboard
 | Extend selection (CamelHumps) | `stringdoctor.misc.extendSelectionCamelHumps` | editor |
 | Shrink selection (CamelHumps) | `stringdoctor.misc.shrinkSelectionCamelHumps` | editor |
 
+### Recipes
+
+| Command | Id | Acts on |
+| --- | --- | --- |
+| Run recipe... | `stringdoctor.recipes.run` | editor |
+| Run recipe... (preview) | `stringdoctor.recipes.runPreview` | editor |
+| Save last N actions as recipe | `stringdoctor.recipes.saveRecent` | editor |
+| Export recipes as JSON | `stringdoctor.recipes.export` | editor |
+| Import recipes from JSON | `stringdoctor.recipes.import` | editor |
+
+### Multi-cursor
+
+| Command | Id | Acts on |
+| --- | --- | --- |
+| Paste clipboard lines across cursors | `stringdoctor.cursor.pasteLines` | editor |
+| Split selection into one cursor per line | `stringdoctor.cursor.splitToLines` | editor |
+| One cursor per regex match in selection | `stringdoctor.cursor.splitByRegex` | editor |
+| Select all regex matches in selection | `stringdoctor.cursor.selectRegexMatches` | editor |
+| Insert line numbers / sequence | `stringdoctor.cursor.insertLineNumbers` | editor |
+
 <!-- gen:commands:end -->
 
 ## Settings
@@ -226,6 +250,10 @@ All other commands are unbound by default and fully bindable in VS Code Keyboard
 | `stringdoctor.emptySelection.behavior` | `"word"` | What commands operate on when nothing is selected. |
 | `stringdoctor.ui.contextMenu` | `true` | Show the StringDoctor submenu in the editor context menu. |
 | `stringdoctor.ui.statusBar` | `false` | Show the last action in the status bar; click to repeat it. |
+| `stringdoctor.ui.previewBeforeApply` | `false` | Open a diff preview before applying risky transforms. |
+| `stringdoctor.recipes` | `[]` | Named pipelines of commands that register dynamically under Recipes. |
+| `stringdoctor.hover.enabled` | `true` | Enable inline hover and Quick Fix decoders for encoded values. |
+| `stringdoctor.hover.detectors` | `{"timestamp":true,"base64":true,"url":true,"hex":true,"color":true,"jwt":true,"uuid":true}` | Enable or disable individual value detectors for hover and code actions. |
 
 <!-- gen:settings:end -->
 

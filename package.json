@@ -768,6 +768,26 @@
         "category": "%stringdoctor.category%"
       },
       {
+        "command": "stringdoctor.case.switchAndRename",
+        "title": "%stringdoctor.case.switchAndRename.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.replacePreservingCase",
+        "title": "%stringdoctor.case.replacePreservingCase.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.case.replacePreservingCasePreview",
+        "title": "%stringdoctor.case.replacePreservingCasePreview.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.filter.grepPreview",
+        "title": "%stringdoctor.filter.grepPreview.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
         "command": "stringdoctor.misc.selectAllOccurrences",
         "title": "%stringdoctor.misc.selectAllOccurrences.title%",
         "category": "%stringdoctor.category%"
@@ -780,6 +800,56 @@
       {
         "command": "stringdoctor.misc.shrinkSelectionCamelHumps",
         "title": "%stringdoctor.misc.shrinkSelectionCamelHumps.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.recipes.run",
+        "title": "%stringdoctor.recipes.run.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.recipes.runPreview",
+        "title": "%stringdoctor.recipes.runPreview.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.recipes.saveRecent",
+        "title": "%stringdoctor.recipes.saveRecent.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.recipes.export",
+        "title": "%stringdoctor.recipes.export.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.recipes.import",
+        "title": "%stringdoctor.recipes.import.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.cursor.pasteLines",
+        "title": "%stringdoctor.cursor.pasteLines.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.cursor.splitToLines",
+        "title": "%stringdoctor.cursor.splitToLines.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.cursor.splitByRegex",
+        "title": "%stringdoctor.cursor.splitByRegex.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.cursor.selectRegexMatches",
+        "title": "%stringdoctor.cursor.selectRegexMatches.title%",
+        "category": "%stringdoctor.category%"
+      },
+      {
+        "command": "stringdoctor.cursor.insertLineNumbers",
+        "title": "%stringdoctor.cursor.insertLineNumbers.title%",
         "category": "%stringdoctor.category%"
       }
     ],
@@ -819,6 +889,14 @@
       {
         "id": "stringdoctor.submenu.misc",
         "label": "%stringdoctor.group.misc%"
+      },
+      {
+        "id": "stringdoctor.submenu.recipes",
+        "label": "%stringdoctor.group.recipes%"
+      },
+      {
+        "id": "stringdoctor.submenu.cursor",
+        "label": "%stringdoctor.group.cursor%"
       }
     ],
     "menus": {
@@ -861,6 +939,14 @@
         {
           "submenu": "stringdoctor.submenu.misc",
           "group": "1_groups@7"
+        },
+        {
+          "submenu": "stringdoctor.submenu.recipes",
+          "group": "1_groups@8"
+        },
+        {
+          "submenu": "stringdoctor.submenu.cursor",
+          "group": "1_groups@9"
         }
       ],
       "stringdoctor.submenu.case": [
@@ -951,6 +1037,18 @@
         {
           "command": "stringdoctor.case.title",
           "group": "1_commands@21"
+        },
+        {
+          "command": "stringdoctor.case.switchAndRename",
+          "group": "1_commands@22"
+        },
+        {
+          "command": "stringdoctor.case.replacePreservingCase",
+          "group": "1_commands@23"
+        },
+        {
+          "command": "stringdoctor.case.replacePreservingCasePreview",
+          "group": "1_commands@24"
         }
       ],
       "stringdoctor.submenu.escape": [
@@ -1379,6 +1477,10 @@
         {
           "command": "stringdoctor.filter.jsonYaml",
           "group": "1_commands@17"
+        },
+        {
+          "command": "stringdoctor.filter.grepPreview",
+          "group": "1_commands@18"
         }
       ],
       "stringdoctor.submenu.misc": [
@@ -1445,6 +1547,50 @@
         {
           "command": "stringdoctor.misc.shrinkSelectionCamelHumps",
           "group": "1_commands@15"
+        }
+      ],
+      "stringdoctor.submenu.recipes": [
+        {
+          "command": "stringdoctor.recipes.run",
+          "group": "1_commands@0"
+        },
+        {
+          "command": "stringdoctor.recipes.runPreview",
+          "group": "1_commands@1"
+        },
+        {
+          "command": "stringdoctor.recipes.saveRecent",
+          "group": "1_commands@2"
+        },
+        {
+          "command": "stringdoctor.recipes.export",
+          "group": "1_commands@3"
+        },
+        {
+          "command": "stringdoctor.recipes.import",
+          "group": "1_commands@4"
+        }
+      ],
+      "stringdoctor.submenu.cursor": [
+        {
+          "command": "stringdoctor.cursor.pasteLines",
+          "group": "1_commands@0"
+        },
+        {
+          "command": "stringdoctor.cursor.splitToLines",
+          "group": "1_commands@1"
+        },
+        {
+          "command": "stringdoctor.cursor.splitByRegex",
+          "group": "1_commands@2"
+        },
+        {
+          "command": "stringdoctor.cursor.selectRegexMatches",
+          "group": "1_commands@3"
+        },
+        {
+          "command": "stringdoctor.cursor.insertLineNumbers",
+          "group": "1_commands@4"
         }
       ]
     },
@@ -1588,6 +1734,106 @@
           "type": "boolean",
           "default": false,
           "markdownDescription": "%stringdoctor.config.ui.statusBar.description%"
+        },
+        "stringdoctor.ui.previewBeforeApply": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "%stringdoctor.config.ui.previewBeforeApply.description%"
+        },
+        "stringdoctor.recipes": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "steps"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "steps": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "op"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "op": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "args": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "markdownDescription": "%stringdoctor.config.recipes.description%"
+        },
+        "stringdoctor.hover.enabled": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%stringdoctor.config.hover.enabled.description%"
+        },
+        "stringdoctor.hover.detectors": {
+          "type": "object",
+          "default": {
+            "timestamp": true,
+            "base64": true,
+            "url": true,
+            "hex": true,
+            "color": true,
+            "jwt": true,
+            "uuid": true
+          },
+          "properties": {
+            "timestamp": {
+              "type": "boolean",
+              "default": true
+            },
+            "base64": {
+              "type": "boolean",
+              "default": true
+            },
+            "url": {
+              "type": "boolean",
+              "default": true
+            },
+            "hex": {
+              "type": "boolean",
+              "default": true
+            },
+            "color": {
+              "type": "boolean",
+              "default": true
+            },
+            "jwt": {
+              "type": "boolean",
+              "default": true
+            },
+            "uuid": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "markdownDescription": "%stringdoctor.config.hover.detectors.description%"
         }
       }
     }

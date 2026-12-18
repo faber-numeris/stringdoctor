@@ -23,7 +23,43 @@ const hoisted = vi.hoisted(() => {
     }
   }
 
-  return { MockPosition, MockRange, MockSelection };
+  class MockEventEmitter {
+    readonly event = () => ({ dispose: () => undefined });
+    fire() {}
+    dispose() {}
+  }
+
+  class MockCodeLens {
+    constructor(readonly range: MockRange, readonly command?: unknown) {}
+  }
+
+  class MockMarkdownString {
+    value = '';
+    appendMarkdown(text: string) {
+      this.value += text;
+    }
+  }
+
+  class MockHover {
+    constructor(readonly contents: MockMarkdownString, readonly range?: MockRange) {}
+  }
+
+  class MockCodeAction {
+    edit?: unknown;
+    constructor(readonly title: string, readonly kind?: string) {}
+  }
+
+  class MockWorkspaceEdit {
+    readonly edits: unknown[] = [];
+    get size() {
+      return this.edits.length;
+    }
+    replace(...args: unknown[]) {
+      this.edits.push(args);
+    }
+  }
+
+  return { MockPosition, MockRange, MockSelection, MockEventEmitter, MockCodeLens, MockMarkdownString, MockHover, MockCodeAction, MockWorkspaceEdit };
 });
 
 const { MockPosition, MockRange, MockSelection } = hoisted;
@@ -129,6 +165,14 @@ vi.mock('vscode', () => ({
   Position: hoisted.MockPosition,
   Range: hoisted.MockRange,
   Selection: hoisted.MockSelection,
+  EventEmitter: hoisted.MockEventEmitter,
+  CodeLens: hoisted.MockCodeLens,
+  MarkdownString: hoisted.MockMarkdownString,
+  Hover: hoisted.MockHover,
+  CodeAction: hoisted.MockCodeAction,
+  WorkspaceEdit: hoisted.MockWorkspaceEdit,
+  CodeActionKind: { QuickFix: 'quickfix', RefactorRewrite: 'refactor.rewrite' },
+  Uri: { parse: (raw: string) => ({ toString: () => raw, scheme: raw.split(':')[0] ?? 'file' }) },
   EndOfLine: { LF: 1, CRLF: 2 },
   QuickPickItemKind: { Separator: -1, Default: 0 },
   StatusBarAlignment: { Left: 1, Right: 2 },
@@ -139,7 +183,13 @@ vi.mock('vscode', () => ({
       return { dispose: () => state.registered.delete(id) };
     },
   },
+  languages: {
+    registerHoverProvider: () => ({ dispose: () => undefined }),
+    registerCodeActionsProvider: () => ({ dispose: () => undefined }),
+    registerCodeLensProvider: () => ({ dispose: () => undefined }),
+  },
   workspace: {
+    registerTextDocumentContentProvider: () => ({ dispose: () => undefined }),
     getConfiguration: () => ({
       get: <T>(key: string, fallback: T): T => (state.configValues.has(key) ? (state.configValues.get(key) as T) : fallback),
     }),

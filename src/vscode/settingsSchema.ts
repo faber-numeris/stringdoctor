@@ -2,6 +2,7 @@
 // Example: SETTINGS['sort.mode'] -> { schema: { type: 'string', enum: [...], default: 'natural' }, description }.
 // Edge cases: defaults here must equal core DEFAULT_SETTINGS (a unit test enforces it).
 import { DEFAULT_CASE_CYCLE } from '../core/case/formats';
+import { DEFAULT_DETECTOR_TOGGLES } from '../core/detectors/types';
 
 export interface SettingSpec {
   readonly key: string;
@@ -10,6 +11,20 @@ export interface SettingSpec {
 }
 
 const CASE_CYCLE_ITEM = { type: 'string' };
+
+const DETECTOR_PROPERTIES = Object.fromEntries(
+  Object.keys(DEFAULT_DETECTOR_TOGGLES).map((id) => [id, { type: 'boolean', default: true }]),
+);
+
+const RECIPE_STEP_SCHEMA = {
+  type: 'object',
+  required: ['op'],
+  additionalProperties: false,
+  properties: {
+    op: { type: 'string', minLength: 1 },
+    args: { type: 'object', additionalProperties: { type: 'string' } },
+  },
+};
 
 export const SETTINGS: readonly SettingSpec[] = [
   {
@@ -58,4 +73,29 @@ export const SETTINGS: readonly SettingSpec[] = [
   },
   { key: 'ui.contextMenu', schema: { type: 'boolean', default: true }, description: 'Show the StringDoctor submenu in the editor context menu.' },
   { key: 'ui.statusBar', schema: { type: 'boolean', default: false }, description: 'Show the last action in the status bar; click to repeat it.' },
+  { key: 'ui.previewBeforeApply', schema: { type: 'boolean', default: false }, description: 'Open a diff preview before applying risky transforms.' },
+  {
+    key: 'recipes',
+    schema: {
+      type: 'array',
+      default: [],
+      items: {
+        type: 'object',
+        required: ['id', 'title', 'steps'],
+        additionalProperties: false,
+        properties: {
+          id: { type: 'string', minLength: 1 },
+          title: { type: 'string', minLength: 1 },
+          steps: { type: 'array', minItems: 1, items: RECIPE_STEP_SCHEMA },
+        },
+      },
+    },
+    description: 'Named pipelines of commands that register dynamically under Recipes.',
+  },
+  { key: 'hover.enabled', schema: { type: 'boolean', default: true }, description: 'Enable inline hover and Quick Fix decoders for encoded values.' },
+  {
+    key: 'hover.detectors',
+    schema: { type: 'object', default: { ...DEFAULT_DETECTOR_TOGGLES }, properties: DETECTOR_PROPERTIES },
+    description: 'Enable or disable individual value detectors for hover and code actions.',
+  },
 ];

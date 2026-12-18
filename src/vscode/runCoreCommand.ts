@@ -1,5 +1,5 @@
-// Executes a pure core command against the active VS Code TextEditor.
-// Example: runCoreCommand({ command, editor, settings, runtime, state, presetArgs }) -> RunOutcome.
+// Executes a pure core command against the active VS Code TextEditor, supporting optional preview.
+// Example: runCoreCommand({ command, editor, settings, runtime, state, hashProvider }) -> CoreRunResult.
 import * as vscode from 'vscode';
 import type { Command, KeyRange, RunContext } from '../core/command';
 import type { HashProvider } from '../core/services/services';
@@ -7,6 +7,7 @@ import { planEdits } from '../core/text/editPlan';
 import { resolveTargets, type Target } from '../core/text/targets';
 import { applyEditPlan } from './applyEdits';
 import { runWithProgressIfLarge } from './largeDocument';
+import type { PreviewController } from './preview';
 import { documentLineSource, isDocumentReadOnly, toCoreRange } from './selectionModel';
 import type { RuntimeServices } from './services/runtimeServices';
 import type { ExtensionSettings } from './settings';
@@ -19,6 +20,8 @@ export interface CoreRunRequest {
   readonly state: vscode.Memento;
   readonly hashProvider: HashProvider;
   readonly presetArgs?: Readonly<Record<string, string>>;
+  readonly previewMode?: 'apply' | 'preview';
+  readonly previewController?: PreviewController;
 }
 
 export interface CoreRunResult {
@@ -28,6 +31,7 @@ export interface CoreRunResult {
 
 const DEFAULT_TAB_SIZE = 4;
 const NOT_EXECUTED: CoreRunResult = { executed: false, args: {} };
+const RISKY_PREVIEW_COMMANDS = new Set(['filter.grep', 'filter.invertedGrep', 'filter.groupByGrep']);
 
 async function resolveArgs(request: CoreRunRequest): Promise<Readonly<Record<string, string>> | undefined> {
   if (request.presetArgs !== undefined) return request.presetArgs;
@@ -52,6 +56,11 @@ function buildContext(request: CoreRunRequest, targets: readonly Target[], args:
     : { settings: request.settings.core, services, tabSize, args, keys };
 }
 
+function shouldPreview(request: CoreRunRequest): boolean {
+  if (request.previewMode === 'preview') return true;
+  return request.settings.ui.previewBeforeApply && RISKY_PREVIEW_COMMANDS.has(request.command.id);
+}
+
 export async function runCoreCommand(request: CoreRunRequest): Promise<CoreRunResult> {
   const { editor, command, settings } = request;
   if (isDocumentReadOnly(editor.document)) {
@@ -67,6 +76,8 @@ export async function runCoreCommand(request: CoreRunRequest): Promise<CoreRunRe
   const outcomes = await runWithProgressIfLarge({ command, targets, context: buildContext(request, targets, args) });
   if (outcomes === undefined) return NOT_EXECUTED;
   const plan = planEdits({ targets, outcomes, source, selections });
-  await applyEditPlan(editor, plan);
-  return { executed: true, args };
+  const applied = shouldPreview(request) && request.previewController !== undefined
+    ? await request.previewController.previewPlan({ editor, title: command.title, plan })
+    : await applyEditPlan(editor, plan);
+  return applied ? { executed: true, args } : NOT_EXECUTED;
 }

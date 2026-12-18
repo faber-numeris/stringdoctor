@@ -78,4 +78,29 @@ suite('StringDoctor Integration', () => {
     await vscode.commands.executeCommand('stringdoctor.misc.shrinkSelectionCamelHumps');
     assert.equal(editor.document.getText(editor.selections[0]), 'alpha');
   });
+
+  test('executes built-in recipe, rename fallback, and hover/code-action providers', async () => {
+    const recipeEditor = await openEditor('  b \n a \n b ');
+    await vscode.commands.executeCommand('stringdoctor.recipes.run.builtin.clean-ids');
+    assert.equal(recipeEditor.document.getText(), 'a,b');
+
+    const renameEditor = await openEditor('fooBar');
+    renameEditor.selections = [new vscode.Selection(0, 2, 0, 2)];
+    await vscode.commands.executeCommand('stringdoctor.case.switchAndRename');
+    assert.equal(renameEditor.document.getText(), 'foo-bar');
+
+    const hoverEditor = await openEditor('ts = 1700000000');
+    const hovers = await vscode.commands.executeCommand<vscode.Hover[]>(
+      'vscode.executeHoverProvider',
+      hoverEditor.document.uri,
+      new vscode.Position(0, 7),
+    );
+    assert.ok(hovers.length >= 1);
+    const actions = await vscode.commands.executeCommand<vscode.CodeAction[]>(
+      'vscode.executeCodeActionProvider',
+      hoverEditor.document.uri,
+      new vscode.Range(0, 7, 0, 7),
+    );
+    assert.ok(actions.some((action) => action.title.includes('Replace with decoded')));
+  });
 });

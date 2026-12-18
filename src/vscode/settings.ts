@@ -1,7 +1,9 @@
-// Reads VS Code configuration (`stringdoctor.*`) into typed core and UI settings.
-// Example: readSettings() -> { core: DEFAULT_SETTINGS, ui: {...}, customActions: [...] }.
+// Reads VS Code configuration (`stringdoctor.*`) into typed core, UI, recipes and hover settings.
+// Example: readSettings() -> { core, ui, customActions, recipes, hover }.
 import * as vscode from 'vscode';
 import type { AcronymMode } from '../core/case/formats';
+import { DEFAULT_DETECTOR_TOGGLES, type DetectorToggles } from '../core/detectors/types';
+import type { Recipe, RecipeStep } from '../core/recipes/types';
 import { DEFAULT_SETTINGS, type EmptySelectionBehavior, type Settings, type TimestampUnit } from '../core/settings';
 
 export interface CustomCaseAction {
@@ -14,12 +16,20 @@ interface UiSettings {
   readonly contextMenu: boolean;
   readonly statusBar: boolean;
   readonly grepHistorySize: number;
+  readonly previewBeforeApply: boolean;
+}
+
+export interface HoverSettings {
+  readonly enabled: boolean;
+  readonly detectors: DetectorToggles;
 }
 
 export interface ExtensionSettings {
   readonly core: Settings;
   readonly ui: UiSettings;
   readonly customActions: readonly CustomCaseAction[];
+  readonly recipes: readonly Recipe[];
+  readonly hover: HoverSettings;
 }
 
 const DEFAULT_GREP_HISTORY_SIZE = 20;
@@ -36,9 +46,31 @@ function isCustomAction(value: unknown): value is CustomCaseAction {
   );
 }
 
+function isRecipeStep(value: unknown): value is RecipeStep {
+  if (typeof value !== 'object' || value === null) return false;
+  const candidate = value as Record<string, unknown>;
+  return typeof candidate['op'] === 'string' && candidate['op'].trim() !== '';
+}
+
+function isRecipe(value: unknown): value is Recipe {
+  if (typeof value !== 'object' || value === null) return false;
+  const candidate = value as Record<string, unknown>;
+  return (
+    typeof candidate['id'] === 'string' &&
+    typeof candidate['title'] === 'string' &&
+    Array.isArray(candidate['steps']) &&
+    candidate['steps'].every(isRecipeStep)
+  );
+}
+
 function readCustomActions(config: vscode.WorkspaceConfiguration): readonly CustomCaseAction[] {
   const raw = config.get<unknown>('case.customActions', []);
   return Array.isArray(raw) ? raw.filter(isCustomAction) : [];
+}
+
+function readRecipes(config: vscode.WorkspaceConfiguration): readonly Recipe[] {
+  const raw = config.get<unknown>('recipes', []);
+  return Array.isArray(raw) ? raw.filter(isRecipe) : [];
 }
 
 function readCoreSettings(config: vscode.WorkspaceConfiguration): Settings {
@@ -58,13 +90,20 @@ function readCoreSettings(config: vscode.WorkspaceConfiguration): Settings {
 
 export function readSettings(): ExtensionSettings {
   const config = vscode.workspace.getConfiguration('stringdoctor');
+  const detectorOverrides = config.get<Partial<DetectorToggles>>('hover.detectors', {});
   return {
     core: readCoreSettings(config),
     ui: {
       contextMenu: config.get<boolean>('ui.contextMenu', true),
       statusBar: config.get<boolean>('ui.statusBar', false),
       grepHistorySize: config.get<number>('grep.historySize', DEFAULT_GREP_HISTORY_SIZE),
+      previewBeforeApply: config.get<boolean>('ui.previewBeforeApply', false),
     },
     customActions: readCustomActions(config),
+    recipes: readRecipes(config),
+    hover: {
+      enabled: config.get<boolean>('hover.enabled', true),
+      detectors: { ...DEFAULT_DETECTOR_TOGGLES, ...detectorOverrides },
+    },
   };
 }
