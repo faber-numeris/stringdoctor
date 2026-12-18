@@ -9,7 +9,7 @@ const DELIMITER_INPUT: InputSpec = { name: 'delimiter', prompt: 'Token delimiter
 const FIND_INPUT: InputSpec = { name: 'find', prompt: 'Text to replace in the copy', kind: 'text' };
 const REPLACE_INPUT: InputSpec = { name: 'replace', prompt: 'Replacement', kind: 'text' };
 
-export function switchPathSeparators(text: string): string {
+function switchPathSeparators(text: string): string {
   return text.includes('\\') ? text.replaceAll('\\', '/') : text.replaceAll('/', '\\');
 }
 

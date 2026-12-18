@@ -2,7 +2,7 @@
 // Example: camel.render(['parse','XML']) -> "parseXml" (normalize) / "parseXML" (preserve).
 // Edge case: Spring env and SCREAMING_SNAKE render identically; they differ only by id/title.
 export type AcronymMode = 'preserve' | 'normalize';
-export type WordCasing = 'lower' | 'upper' | 'capitalized';
+type WordCasing = 'lower' | 'upper' | 'capitalized';
 
 export interface CaseFormat {
   readonly id: string;
@@ -34,7 +34,7 @@ export type CaseFormatId = (typeof CASE_FORMATS)[number]['id'];
 
 const MIN_ACRONYM_LENGTH = 2; // a single capital is just a capitalized letter, not an acronym
 
-export function isAcronym(word: string): boolean {
+function isAcronym(word: string): boolean {
   const letters = Array.from(word);
   const isAllCapitals = word === word.toUpperCase() && word !== word.toLowerCase();
   return letters.length >= MIN_ACRONYM_LENGTH && isAllCapitals;

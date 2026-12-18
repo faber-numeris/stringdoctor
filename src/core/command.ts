@@ -11,9 +11,9 @@ import type { Settings } from './settings';
  *  an empty output for a non-empty line means "delete that line". */
 export type CommandScope = 'selection' | 'quoted' | 'line' | 'document' | 'multi' | 'subselection';
 
-export type CommandGroup = 'case' | 'escape' | 'encode' | 'numbers' | 'sort' | 'align' | 'filter' | 'misc';
+type CommandGroup = 'case' | 'escape' | 'encode' | 'numbers' | 'sort' | 'align' | 'filter' | 'misc';
 
-export type InputKind = 'text' | 'number' | 'pattern';
+type InputKind = 'text' | 'number' | 'pattern';
 
 export interface InputSpec {
   readonly name: string;

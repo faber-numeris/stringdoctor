@@ -7,14 +7,14 @@ import { ok, type Result } from '../result';
 import type { Comparator } from './comparators';
 import { sortBy } from './sortBy';
 
-export function detectIndentUnit(text: string, fallback: string): string {
+function detectIndentUnit(text: string, fallback: string): string {
   if (!text.includes('\n')) return '';
   const indented = /\n([ \t]+)\S/u.exec(text)?.[1];
   if (indented === undefined) return fallback;
   return indented.startsWith('\t') ? '\t' : indented;
 }
 
-export function sortJsonValue(value: JsonValue, compare: Comparator): JsonValue {
+function sortJsonValue(value: JsonValue, compare: Comparator): JsonValue {
   if (value.kind === 'array') {
     return { kind: 'array', items: value.items.map((item) => sortJsonValue(item, compare)) };
   }

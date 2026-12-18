@@ -12,13 +12,9 @@ export function splitLines(text: string): SplitText {
   return { lines: body.split('\n'), hasTrailingNewline };
 }
 
-export function joinLines(lines: readonly string[], hasTrailingNewline: boolean): string {
+function joinLines(lines: readonly string[], hasTrailingNewline: boolean): string {
   const body = lines.join('\n');
   return hasTrailingNewline ? `${body}\n` : body;
-}
-
-export function normalizeEol(text: string): string {
-  return text.replace(/\r\n?/gu, '\n');
 }
 
 /** Applies a line-list transform to one text, keeping its trailing newline. */

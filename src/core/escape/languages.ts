@@ -37,7 +37,7 @@ export const ESCAPE_LANGUAGES: readonly EscapeLanguage[] = [
   backslashLanguage('phpSingle', 'PHP single-quoted', PHP_SINGLE),
 ];
 
-export function looksEscaped(language: EscapeLanguage, text: string): boolean {
+function looksEscaped(language: EscapeLanguage, text: string): boolean {
   return language.unescape(text) !== text;
 }
 

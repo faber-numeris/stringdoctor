@@ -3,7 +3,7 @@
 // Edge cases: reversal and swaps are grapheme-aware; whitespace/delimiter slots stay where they were.
 const graphemeSegmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 
-export function splitGraphemes(text: string): string[] {
+function splitGraphemes(text: string): string[] {
   return Array.from(graphemeSegmenter.segment(text), (part) => part.segment);
 }
 

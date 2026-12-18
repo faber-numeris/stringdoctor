@@ -2,7 +2,7 @@
 // Example: DEFAULT_SETTINGS.sort.mode === 'natural'.
 import { DEFAULT_CASE_CYCLE, type AcronymMode } from './case/formats';
 
-export type SortMode = 'natural' | 'collator' | 'binary';
+type SortMode = 'natural' | 'collator' | 'binary';
 export type TimestampUnit = 'auto' | 'seconds' | 'milliseconds';
 export type EmptySelectionBehavior = 'word' | 'line' | 'none';
 

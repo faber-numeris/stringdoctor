@@ -7,7 +7,7 @@ export type ModuleKey = 'case' | 'escape' | 'encode' | 'numbers' | 'sort' | 'ali
 
 type Loader = () => Promise<readonly Command[]>;
 
-export const COMMAND_LOADERS: Readonly<Record<ModuleKey, Loader>> = {
+const COMMAND_LOADERS: Readonly<Record<ModuleKey, Loader>> = {
   case: async () => (await import('./case/commands')).CASE_COMMANDS,
   escape: async () => (await import('./escape/commands')).ESCAPE_COMMANDS,
   encode: async () => (await import('./encode/commands')).ENCODE_COMMANDS,

@@ -11,7 +11,7 @@ export type JsonValue =
   | { readonly kind: 'array'; readonly items: readonly JsonValue[] }
   | { readonly kind: 'object'; readonly entries: readonly JsonEntry[] };
 
-export interface JsonEntry {
+interface JsonEntry {
   readonly key: string;
   readonly rawKey: string;
   readonly value: JsonValue;
@@ -28,7 +28,7 @@ interface Cursor {
   position: number;
 }
 
-export function describePosition(text: string, position: number): string {
+function describePosition(text: string, position: number): string {
   const before = text.slice(0, position).split('\n');
   return `line ${String(before.length)}, column ${String((before.at(-1)?.length ?? 0) + 1)}`;
 }

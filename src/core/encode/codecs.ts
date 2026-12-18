@@ -60,7 +60,7 @@ export function decodeBase64(text: string): Result<string> {
   }
 }
 
-export function decodeUtf8(bytes: Uint8Array): Result<string> {
+function decodeUtf8(bytes: Uint8Array): Result<string> {
   try {
     return ok(decoder.decode(bytes));
   } catch {
