@@ -18,7 +18,13 @@ export function convertCase(text: string, formatId: string, options: CaseOptions
 function renderInFormat(text: string, format: CaseFormat, options: CaseOptions): string {
   const { leading, words, trailing } = tokenize(text);
   if (words.length === 0) return text;
-  return leading + renderWords(words, format, options.acronyms) + trailing;
+  return leading + renderWords(words, format, effectiveAcronymMode(text, options)) + trailing;
+}
+
+// In ALL-CAPS text every word is capitalized, so none of them is a meaningful acronym.
+function effectiveAcronymMode(text: string, options: CaseOptions): AcronymMode {
+  const hasLowercase = text !== text.toUpperCase();
+  return hasLowercase ? options.acronyms : 'normalize';
 }
 
 /** A format "matches" when re-rendering the text in it changes nothing. */
