@@ -28,8 +28,8 @@ importers:
         specifier: '20'
         version: 20.19.43
       '@types/vscode':
-        specifier: 1.90.0
-        version: 1.90.0
+        specifier: 1.150.0
+        version: 1.150.0
       '@vitest/coverage-v8':
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
@@ -858,8 +858,8 @@ packages:
   '@types/node@20.19.43':
     resolution: {integrity: sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA==}
 
-  '@types/vscode@1.90.0':
-    resolution: {integrity: sha512-oT+ZJL7qHS9Z8bs0+WKf/kQ27qWYR3trsXpq46YDjFqBsMLG4ygGGjPaJ2tyrH0wJzjOEmDyg9PDJBBhWg9pkQ==}
+  '@types/vscode@1.150.0':
+    resolution: {integrity: sha512-1o/yKUmMS2GUkF7dJbALShRsZT95RmYYhHgv5SVwQOO4k9owlrYprooxuzMd5KqWiUkm4lTZd7URkVu5SbFFOQ==}
 
   '@typescript-eslint/eslint-plugin@8.76.0':
     resolution: {integrity: sha512-zZlTnZBaPtAuFcbFsFjUU5DcAj47rn4YH6I1gmIt9KqWYwsSjVDM6Sw/HlahpynfX/a2tTu3ybRCqUeuLMWS2g==}
@@ -3188,7 +3188,7 @@ snapshots:
     dependencies:
       undici-types: 6.21.0
 
-  '@types/vscode@1.90.0': {}
+  '@types/vscode@1.150.0': {}
 
   '@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
     dependencies:
