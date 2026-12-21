@@ -423,6 +423,47 @@ Hovering (or opening Quick Fix `Ctrl+.` / `Cmd+.`) on an epoch timestamp, Base64
 
 <!-- gen:migration:end -->
 
+## Installing locally for testing
+
+### 1. Run in an Extension Development Host (fastest)
+
+The standard dev loop:
+
+```bash
+npm install
+```
+
+Then open this folder in VS Code and press `F5` (`Run Extension`). A second VS Code window — the *Extension Development Host* — opens with StringDoctor active. Try it: select some text in any file and press `Alt+M` (open menu) or `Alt+Shift+M` (repeat last action).
+
+Edits to `src/` are rebuilt automatically by `webpack --watch`. Restart the host with `F5` in the main window, or press `Cmd/Ctrl+R` inside the dev window, to pick up changes.
+
+### 2. Package a `.vsix` and install it in your regular VS Code
+
+Use this when you want to test the extension exactly as end users will get it:
+
+```bash
+npm install
+npx @vscode/vsce package
+```
+
+This writes `stringdoctor-0.0.1.vsix` to the repository root. Install it either from the terminal:
+
+```bash
+code --install-extension stringdoctor-0.0.1.vsix
+```
+
+or inside VS Code: open the Extensions view (`⇧⌘X`), click the `...` menu → *Install from VSIX…* and pick the file. Then run *Developer: Reload Window*.
+
+Note: `vsce` requires a `publisher` field in `package.json`; add one (e.g. `"publisher": "faber-numeris"`) before packaging if it is missing.
+
+### 3. Run the automated test suite
+
+```bash
+npm test
+```
+
+Compiles the sources and runs the Mocha suite in an isolated VS Code instance that is downloaded into `.vscode-test/` (git-ignored).
+
 ## Credits and license
 
 StringDoctor is a clean-room re-implementation of the *behavior* of the JetBrains plugin
