@@ -3,9 +3,10 @@
   "displayName": "String Doctor",
   "description": "String manipulation toolbox: case switching, escaping, sorting, encoding and more. Port of JetBrains String Manipulation, plus extras.",
   "version": "0.0.1",
+  "publisher": "faber-numeris",
   "repository": {
     "type": "git",
-    "url": "https://github.com-personal/faber-numeris/stringdoctor.git"
+    "url": "https://github.com/faber-numeris/stringdoctor.git"
   },
   "engines": {
     "vscode": "^1.150.0"
