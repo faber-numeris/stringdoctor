@@ -446,10 +446,10 @@ npm install
 npx @vscode/vsce package
 ```
 
-This writes `stringdoctor-0.0.1.vsix` to the repository root. Install it either from the terminal:
+This writes `string-doctor-0.0.1.vsix` to the repository root. Install it either from the terminal:
 
 ```bash
-code --install-extension stringdoctor-0.0.1.vsix
+code --install-extension string-doctor-0.0.1.vsix
 ```
 
 or inside VS Code: open the Extensions view (`⇧⌘X`), click the `...` menu → *Install from VSIX…* and pick the file. Then run *Developer: Reload Window*.
