@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output (webpack bundles, tsc test compile)
+dist/
+out/
+
+# Packaged extension
+*.vsix
+
+# VS Code extension test runtime (downloaded VS Code instances + user data)
+.vscode-test/
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# OS
+.DS_Store
